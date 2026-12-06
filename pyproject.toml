@@ -38,17 +38,17 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ellmos-ai/ellmos-tests"
-Documentation = "https://github.com/ellmos-ai/ellmos-tests#readme"
-Repository = "https://github.com/ellmos-ai/ellmos-tests.git"
-Issues = "https://github.com/ellmos-ai/ellmos-tests/issues"
-Changelog = "https://github.com/ellmos-ai/ellmos-tests/blob/master/CHANGELOG.md"
-Security = "https://github.com/ellmos-ai/ellmos-tests/blob/master/SECURITY.md"
-"Third-Party Licenses" = "https://github.com/ellmos-ai/ellmos-tests/blob/master/THIRD_PARTY_LICENSES.md"
+Homepage = "https://github.com/open201miles/201miles-tests"
+Documentation = "https://github.com/open201miles/201miles-tests#readme"
+Repository = "https://github.com/open201miles/201miles-tests.git"
+Issues = "https://github.com/open201miles/201miles-tests/issues"
+Changelog = "https://github.com/open201miles/201miles-tests/blob/master/CHANGELOG.md"
+Security = "https://github.com/open201miles/201miles-tests/blob/master/SECURITY.md"
+"Third-Party Licenses" = "https://github.com/open201miles/201miles-tests/blob/master/THIRD_PARTY_LICENSES.md"
 "Parent Organization" = "https://github.com/ellmos-ai"
 "Umbrella Ecosystem" = "https://github.com/open-bricks"
-"Marketing Log" = "https://github.com/ellmos-ai/ellmos-tests/blob/master/MARKETING-LOG.txt"
-"LLM Ready" = "https://github.com/ellmos-ai/ellmos-tests/blob/master/llms.txt"
+"Marketing Log" = "https://github.com/open201miles/201miles-tests/blob/master/MARKETING-LOG.txt"
+"LLM Ready" = "https://github.com/open201miles/201miles-tests/blob/master/llms.txt"
 
 [tool.setuptools]
 include-package-data = false

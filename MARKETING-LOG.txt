@@ -1,12 +1,12 @@
 # MARKETING-LOG: ellmos-tests
 
-Dieses Dokument protokolliert alle Maßnahmen zur Discoverability, Nutzerführung, SEO-Optimierung und externen Sichtbarkeit für `ellmos-ai/ellmos-tests` (Pfad B).
+Dieses Dokument protokolliert alle Maßnahmen zur Discoverability, Nutzerführung, SEO-Optimierung und externen Sichtbarkeit für `open201miles/201miles-tests` (Pfad B).
 
 ---
 
 ## 1. Pfad B Turnus-Audit & Architektur-Refresh (Stand: 2026-09-18)
 
-- **Repo:** `ellmos-ai/ellmos-tests`
+- **Repo:** `open201miles/201miles-tests`
 - **Kanonischer Arbeitsort:** `C:\_Local_DEV\repos\ellmos-tests`
 - **Branch:** `master`
 - **Version:** `0.2.1`
