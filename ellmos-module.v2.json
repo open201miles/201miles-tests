@@ -33,7 +33,7 @@
   "source_of_truth": {
     "type": "local-directory",
     "path": ".",
-    "repository": "https://github.com/ellmos-ai/ellmos-tests"
+    "repository": "https://github.com/open201miles/201miles-tests"
   },
   "adapters": []
 }

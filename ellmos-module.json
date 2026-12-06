@@ -50,7 +50,7 @@
   },
   "update": {
     "type": "git",
-    "repo": "ellmos-ai/ellmos-tests",
+    "repo": "open201miles/201miles-tests",
     "ref": "master",
     "command": "git pull --ff-only"
   },

@@ -343,7 +343,7 @@ Before running evaluations, target systems are classified to apply appropriate t
 
 ```bash
 # Clone the repository
-git clone https://github.com/ellmos-ai/ellmos-tests.git
+git clone https://github.com/open201miles/201miles-tests.git
 cd ellmos-tests
 
 # No heavy dependencies required! Core testkit runs on standard library Python 3.10+

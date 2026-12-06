@@ -343,7 +343,7 @@ Vor der Durchführung von Tests wird das Zielsystem klassifiziert, um die passen
 
 ```bash
 # Repository klonen
-git clone https://github.com/ellmos-ai/ellmos-tests.git
+git clone https://github.com/open201miles/201miles-tests.git
 cd ellmos-tests
 
 # Keine schweren externen Pakete erforderlich! Kern läuft auf Python 3.10+ Standard Library
