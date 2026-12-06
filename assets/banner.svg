@@ -169,13 +169,13 @@
   <!-- Left aligned at x=480, vertically centered -->
   <g transform="translate(480, 0)">
     
-    <!-- Wordmark "ellmos-tests" -->
+    <!-- Wordmark "201miles-tests" -->
     <text x="0" y="165" 
           font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
           font-size="76" 
           font-weight="800" 
           letter-spacing="-1.5">
-      <tspan fill="#ffffff">ellmos-</tspan>
+      <tspan fill="#ffffff">201miles-</tspan>
       <tspan fill="url(#text-green-grad)">tests</tspan>
     </text>
 
