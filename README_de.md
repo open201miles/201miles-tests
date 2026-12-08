@@ -343,7 +343,7 @@ Vor der Durchführung von Tests wird das Zielsystem klassifiziert, um die passen
 
 ```bash
 # Repository klonen
-git clone https://github.com/ellmos-ai/ellmos-tests.git
+git clone https://github.com/open201miles/201miles-tests.git
 cd ellmos-tests
 
 # Keine schweren externen Pakete erforderlich! Kern läuft auf Python 3.10+ Standard Library
@@ -352,7 +352,7 @@ cd ellmos-tests
 ### Mit deinem LLM installieren
 
 ```text
-Installiere und verifiziere https://github.com/ellmos-ai/ellmos-tests (Release-Tag/Commit-Pin bevorzugen, keine ungeprüften curl|sh-Pipes):
+Installiere und verifiziere https://github.com/open201miles/201miles-tests (Release-Tag/Commit-Pin bevorzugen, keine ungeprüften curl|sh-Pipes):
 1. Lies zuerst llms.txt und SKILL.md im Repo-Root.
 2. Erstelle eine isolierte Umgebung (.venv) und führe den Installationsbefehl aus llms.txt aus (python -m pip install -e .).
 3. Prüfe die Installation mit python -m unittest discover -s tests -p "test_*.py" sowie python tests/run_batteries.py --list und berichte das Ergebnis.
@@ -394,7 +394,6 @@ ellmos-tests/
 ├── ellmos-module.v2.json            # Kanonisches Modulmanifest (Schema v2)
 ├── ellmos-module.json               # Veraltetes v1-Manifest (Kompatibilitätsleser)
 ├── pyproject.toml                   # PEP 621/639 Paket-Metadaten, Ruff- & Pytest-Konfiguration
-├── pytest.ini                       # Pytest Testpfade & Optionen
 ├── MANIFEST.in                      # Quellpaket-Packaging-Regeln
 ├── llms.txt                         # LLM-Kontext & Architekturindex
 ├── llm.txt                          # Kompatibilitätsverweis auf llms.txt

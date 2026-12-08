@@ -343,7 +343,7 @@ Before running evaluations, target systems are classified to apply appropriate t
 
 ```bash
 # Clone the repository
-git clone https://github.com/ellmos-ai/ellmos-tests.git
+git clone https://github.com/open201miles/201miles-tests.git
 cd ellmos-tests
 
 # No heavy dependencies required! Core testkit runs on standard library Python 3.10+
@@ -352,7 +352,7 @@ cd ellmos-tests
 ### Install with your LLM
 
 ```text
-Install and verify https://github.com/ellmos-ai/ellmos-tests (prefer a release tag or commit pin; never run unverified curl|sh pipes):
+Install and verify https://github.com/open201miles/201miles-tests (prefer a release tag or commit pin; never run unverified curl|sh pipes):
 1. Read llms.txt and SKILL.md in the repository root first.
 2. Create an isolated virtual environment (.venv) and run the installation command from llms.txt (python -m pip install -e .).
 3. Verify the installation with python -m unittest discover -s tests -p "test_*.py" and python tests/run_batteries.py --list, then report the result.
@@ -394,7 +394,6 @@ ellmos-tests/
 ├── ellmos-module.v2.json            # Canonical module manifest (schema v2)
 ├── ellmos-module.json               # Deprecated v1 manifest (compatibility reader)
 ├── pyproject.toml                   # PEP 621/639 package metadata, ruff & pytest options
-├── pytest.ini                       # Pytest testpath & warning options
 ├── MANIFEST.in                      # Source distribution packaging rules
 ├── llms.txt                         # LLM context & architecture index
 ├── llm.txt                          # Compatibility pointer to llms.txt

@@ -2,7 +2,7 @@
 
 ellmos-tests is a Python test framework for SKILL.md-based LLM operating systems and agent hubs.
 
-Repository: https://github.com/ellmos-ai/ellmos-tests
+Repository: https://github.com/open201miles/201miles-tests
 Default branch: master
 Version: 0.2.1
 License: MIT
@@ -23,7 +23,7 @@ Related LLM files: `SKILL.md` (agent usage & boundaries), `llm.txt` (compatibili
 - **Prerequisites**: Python 3.10+ (100% Python Standard Library core; optional `pytest>=8.0` and `ruff>=0.6` for repository dev/CI checks, optional `playwright>=1.44` for browser helpers).
 - **Install command**:
   ```bash
-  git clone https://github.com/ellmos-ai/ellmos-tests.git
+  git clone https://github.com/open201miles/201miles-tests.git
   cd ellmos-tests
   python -m venv .venv
   # Activate .venv, then:

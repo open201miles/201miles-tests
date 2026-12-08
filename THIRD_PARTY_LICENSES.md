@@ -1,6 +1,6 @@
 # Third-Party Licenses and Governance Invariants
 
-**Repository:** ellmos-ai/ellmos-tests  
+**Repository:** open201miles/201miles-tests  
 **Status:** Canonical & Audited  
 **Date:** 2026-09-18  
 **Package Version:** 0.2.1  

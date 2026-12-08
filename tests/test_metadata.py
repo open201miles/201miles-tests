@@ -17,7 +17,6 @@ class MetadataContractTests(unittest.TestCase):
         self.readme_en = REPO_ROOT / "README.md"
         self.readme_de = REPO_ROOT / "README_de.md"
         self.pyproject = REPO_ROOT / "pyproject.toml"
-        self.pytest_ini = REPO_ROOT / "pytest.ini"
         self.gitignore = REPO_ROOT / ".gitignore"
         self.manifest_in = REPO_ROOT / "MANIFEST.in"
         self.licenses = REPO_ROOT / "THIRD_PARTY_LICENSES.md"
@@ -36,7 +35,6 @@ class MetadataContractTests(unittest.TestCase):
             self.readme_en,
             self.readme_de,
             self.pyproject,
-            self.pytest_ini,
             self.gitignore,
             self.manifest_in,
             self.licenses,
@@ -89,21 +87,22 @@ class MetadataContractTests(unittest.TestCase):
     def test_packaging_setup_excludes_flat_layout_collisions(self) -> None:
         content = self.pyproject.read_text(encoding="utf-8")
         self.assertIn("[tool.setuptools.packages.find]", content)
-        self.assertIn('include = ["system_diff_tests*"]', content)
+        self.assertIn("namespaces = true", content)
+        self.assertIn('include = ["system_diff_tests", "system_diff_tests.*"]', content)
         manifest_text = self.manifest_in.read_text(encoding="utf-8")
         self.assertIn("include llms.txt", manifest_text)
         self.assertIn("include llm.txt", manifest_text)
         self.assertIn("exclude MARKETING-LOG.txt", manifest_text)
 
     def test_pytest_no_relative_basetemp_and_excludes_temp(self) -> None:
-        for cfg in (self.pyproject, self.pytest_ini):
-            text = cfg.read_text(encoding="utf-8")
-            self.assertNotIn("--basetemp=.pytest_temp", text)
-            self.assertNotIn("--basetemp=.pytest_tmp", text)
-            self.assertIn(".pytest_temp*", text)
-            self.assertIn("xfail_strict = true", text)
-            self.assertIn("--strict-markers", text)
-            self.assertIn("asyncio_default_fixture_loop_scope", text)
+        self.assertFalse((REPO_ROOT / "pytest.ini").exists(), "Pytest config must live solely in pyproject.toml")
+        text = self.pyproject.read_text(encoding="utf-8")
+        self.assertNotIn("--basetemp=.pytest_temp", text)
+        self.assertNotIn("--basetemp=.pytest_tmp", text)
+        self.assertIn(".pytest_temp*", text)
+        self.assertIn("xfail_strict = true", text)
+        self.assertIn("--strict-markers", text)
+        self.assertNotIn("asyncio_default_fixture_loop_scope", text)
 
     def test_marketing_log_not_tracked_and_gitignored(self) -> None:
         gitignore_text = self.gitignore.read_text(encoding="utf-8")
@@ -125,8 +124,9 @@ class MetadataContractTests(unittest.TestCase):
     def test_code_of_conduct_has_no_template_email(self) -> None:
         text = self.code_of_conduct.read_text(encoding="utf-8")
         self.assertNotIn("lukas@geiger.sh", text)
-        self.assertIn("github.com/ellmos-ai/ellmos-tests/issues", text)
-        self.assertIn("security/advisories/new", text)
+        self.assertIn("@lukisch", text)
+        self.assertIn("github.com/open201miles/201miles-tests/issues", text)
+        self.assertNotIn("security/advisories/new", text)
 
     def test_bilingual_navigation_and_anchor_parity(self) -> None:
         content_en = self.readme_en.read_text(encoding="utf-8")
@@ -195,6 +195,8 @@ class MetadataContractTests(unittest.TestCase):
         self.assertIn("0.2.x", content)
         self.assertIn("48 hours", content)
         self.assertIn("5 business days", content)
+        self.assertIn("best-effort", content)
+        self.assertIn("@lukisch", content)
         self.assertIn("RunAsInvoker", content)
         self.assertIn("Zero-Egress", content)
 
