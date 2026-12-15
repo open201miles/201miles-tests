@@ -26,8 +26,15 @@ Inakzeptables Verhalten umfasst:
 
 ### Durchsetzung
 
-Fälle von missbräuchlichem Verhalten können dem Projektteam unter
-**lukas@geiger.sh** gemeldet werden. Alle Beschwerden werden geprüft und untersucht.
+Fälle von missbräuchlichem Verhalten können dem Maintainer `@lukisch` über die
+GitHub-Kontaktwege gemeldet werden (oder über ein minimales, nicht-sensibles
+Issue unter [GitHub Issues](https://github.com/open201miles/201miles-tests/issues)
+mit der Bitte um einen privaten Kontaktweg — veröffentliche niemals private
+Daten Dritter oder sensible Details in einem öffentlichen Issue). Für Vorfälle
+auf GitHub selbst steht zudem die
+[GitHub-Missbrauchsmeldung](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)
+zur Verfügung; für Sicherheitslücken gilt [SECURITY.md](SECURITY.md). Alle
+Beschwerden werden geprüft und untersucht.
 
 ---
 
@@ -56,8 +63,14 @@ Unacceptable behavior includes:
 
 ### Enforcement
 
-Instances of abusive behavior may be reported to the project team at
-**lukas@geiger.sh**. All complaints will be reviewed and investigated.
+Instances of abusive behavior may be reported to maintainer `@lukisch` via
+GitHub contact channels (or by opening a minimal, non-sensitive issue at
+[GitHub Issues](https://github.com/open201miles/201miles-tests/issues) asking
+`@lukisch` to initiate a private contact channel — never post private third-party
+information or sensitive details in a public issue). For incidents occurring on
+GitHub itself, [GitHub abuse reporting](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam)
+is also available; for security vulnerabilities, follow [SECURITY.md](SECURITY.md).
+All complaints will be reviewed and investigated.
 
 ---
 

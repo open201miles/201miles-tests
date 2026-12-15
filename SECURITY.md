@@ -24,15 +24,15 @@
 
 If you discover a security vulnerability in `ellmos-tests`, please report it responsibly:
 
-1. **Do NOT open a public issue.**
-2. **Use GitHub's [Private Vulnerability Reporting](../../security/advisories/new)** to submit your report confidentially.
-3. Include detailed information:
+1. **Do NOT disclose vulnerability details in a public issue.**
+2. **Private Vulnerability Reporting status:** GitHub Private Vulnerability Reporting (`/security/advisories/new`) is currently disabled on this repository (`enabled: false`). Until it is enabled, open a minimal, detail-free `Security contact request` issue asking maintainer `@lukisch` to initiate a private disclosure channel — **never** include exploit code, reproduction payloads, secrets, or real user data in a public issue.
+3. Once a private channel is open, include detailed information:
    - Impact and attack vector description
    - Minimal reproduction steps or proof-of-concept
    - Affected versions and environments
 
-### Service Level Agreement (SLA)
+### Response Targets (Best Effort)
 
-- **Initial Response**: Within **48 hours** (INV-SLA-10).
-- **Status & Triage**: Within **5 business days** following initial response.
+- **Initial Response**: Within **48 hours** (best-effort target, INV-SLA-10).
+- **Status & Triage**: Within **5 business days** following initial response (best-effort target).
 - **Fix & Disclosure**: Coordinated security release after validation and patch development.
