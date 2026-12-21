@@ -2,7 +2,7 @@
 
 **Repository:** open201miles/201miles-tests  
 **Status:** Canonical & Audited  
-**Date:** 2026-09-18  
+**Date:** 2026-12-21  
 **Package Version:** 0.2.1  
 **Execution Context:** `RunAsInvoker` (Unprivileged User Mode)  
 
@@ -28,13 +28,21 @@ Optional packages are used solely for optional browser automation helpers and lo
 | `playwright` | Apache-2.0 | Optional (dev/helpers) | Optional browser-based smoke test utilities under `system_diff_tests/testing/playwright/` |
 | `pytest` | MIT | Optional (test runner) | Alternative test runner for developers; core suite uses stdlib `unittest` |
 
+### Included third-party code
+
+| Files | Origin | License | Changes |
+|---|---|---|---|
+| `system_diff_tests/testing/playwright/with_server.py` and `examples/*.py` | [anthropics/skills](https://github.com/anthropics/skills), `skills/webapp-testing/`, commit `a5bcdd7` | Apache-2.0, full text in [`system_diff_tests/testing/playwright/LICENSE.txt`](system_diff_tests/testing/playwright/LICENSE.txt) | Modified, see [`PROVENANCE.md`](system_diff_tests/testing/playwright/PROVENANCE.md) |
+
+These helper scripts are part of the Git repository but are excluded from the Python package.
+
 ---
 
 ## 3. Zero-Copyleft & Isolation Guarantees
 
 1. **Permissive Licensing**: `ellmos-tests` is licensed under the permissive **MIT License**.
 2. **Zero-Copyleft Contagion**: The repository contains no GPL, AGPL, or viral copyleft dependencies in its runtime path.
-3. **Subprocess Isolation**: When testing external target systems (e.g. executing resolvers, CLI scripts, or target modules), all executions occur via isolated subprocesses without linking or in-process contamination.
+3. **Subprocess Isolation**: When testing external target systems (e.g. executing resolvers, CLI scripts, or target modules), all executions occur in separate child processes without linking or in-process loading. A child process is not a security sandbox, see [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -49,9 +57,9 @@ Optional packages are used solely for optional browser automation helpers and lo
 
 ## 5. Governance & System Invariants
 
-The following ten invariants are formally guaranteed and preserved across all releases:
+The project is designed around the following ten invariants:
 
-- **INV-LOCAL-01 (Tri-Modal Evaluation Methodology)**: System quality is assessed through three complementary perspectives: static Observation (B-Tests), functional Output (O-Tests), and UX Experience (E-Tests).
+- **INV-LOCAL-01 (Tri-Modal Evaluation Methodology)**: System quality is assessed through three complementary perspectives: static Observation (B-Tests), Output infrastructure (O-Tests), and UX Experience (E-Tests).
 - **INV-LOCAL-02 (Native LLM-OS & SKILL Binding)**: Native support for `SKILL.md`, `AGENTS.md`, and `ellmos-module.v2.json` declarations as first-class operating surfaces.
 - **INV-LOCAL-03 (Zero-Egress Local Execution)**: Complete local-first execution; no external API calls, telemetry, or network requirements for core B/O/E testing.
 - **INV-LOCAL-04 (Cross-System Synopsis & Gap Analysis)**: Structured SQLite feature mapping database with 50+ dimensions for multi-system comparisons and gap analysis.
@@ -60,4 +68,4 @@ The following ten invariants are formally guaranteed and preserved across all re
 - **INV-LOCAL-07 (Standard-Library-First Architecture)**: Zero mandatory external runtime dependencies or heavy machine learning frameworks for core framework operation.
 - **INV-LOCAL-08 (Unprivileged RunAsInvoker Security)**: Strict non-elevated user-mode execution across all supported platforms.
 - **INV-LOCAL-09 (Multi-Device Sync & Lock Resilience)**: Clean separation of generated outputs, persistent state, and test configurations to resist cloud synchronization conflicts and file locks.
-- **INV-SLA-10 (Enterprise Security SLA & Triage)**: Formal 48-hour initial response SLA for privately reported security vulnerabilities with a 5-day triage commitment.
+- **INV-SLA-10 (Security Response Targets)**: Best-effort targets of 48 hours for an initial response and 5 business days for triage of privately reported vulnerabilities. No contractual commitment.
