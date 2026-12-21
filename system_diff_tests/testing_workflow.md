@@ -56,9 +56,9 @@ Before testing: classify the system. Compare only within the same class or with 
 | **MEMORY_FOCUS** | ~15 min | E005, E006, E010 | Memory comparison |
 | **TASK_FOCUS** | ~15 min | E003, E004, E010 | Task comparison |
 | **OBSERVATION** | ~20 min | B001–B008 | External analysis (automated) |
-| **OUTPUT** | ~30 min | O001–O006 | Functional tests (automated) |
+| **OUTPUT** | ~25 min | O001–O008 | Output infrastructure (automated) |
 
-Profile definitions as JSON under: `tests/PROFILE/*.json`
+Profile definitions as JSON under: `testing/profiles/*.json`
 
 **Recommended sequence:**
 1. OBSERVATION (B-Tests) - Establish objective baseline
@@ -72,7 +72,7 @@ Profile definitions as JSON under: `tests/PROFILE/*.json`
 
 **Characteristics:** External, automatable, objectively measurable
 **Output:** Numbers, percentages, lists
-**Scripts:** `tests/BEOBACHTUNG/`
+**Scripts:** `testing/b_tests/`
 
 | ID | Script | Measures |
 |---|---|---|
@@ -89,7 +89,7 @@ Profile definitions as JSON under: `tests/PROFILE/*.json`
 
 ```bash
 # Test a single system
-cd tests/BEOBACHTUNG
+cd testing/b_tests
 python run_b_tests.py "C:\Path\To\System"
 
 # Test all systems (example, paths via config.py / ELLMOS_ONEDRIVE)
@@ -101,35 +101,34 @@ python run_all.py --system recludOS --only b
 ```
 
 **Known Limitations:**
-- B001 and B003 do not have a top-level `score` field in JSON output; the runner sets score to 0. Evaluate via `metrics` or `evaluation` fields.
 - For very large systems (>2000 files), B002/B006/B007 may hit a 60-second timeout.
-- Result JSON is saved under `tests/ERGEBNISSE/<system>/B_TEST_<system>_<date>.json`.
+- Result JSON is saved under `output/<system>/B_TEST_<system>_<date>.json`.
 
 ---
 
 ## 5. O-Tests (Output) - Functional
 
-**Characteristics:** Input->Output validation, functional
+**Characteristics:** Checks the infrastructure behind outputs. O001–O006 are static; O007 and O008 may execute a resolver of the target system.
 **Output:** Pass/Fail, correctness in %
-**Scripts:** `tests/AUSGABE/`
+**Scripts:** `testing/o_tests/`
 
 | ID | Script | Checks |
 |---|---|---|
-| O001 | `O001_task_roundtrip.py` | Create->Read->Update->Delete |
-| O002 | `O002_memory_persistence.py` | Write->Restart->Read |
-| O003 | `O003_tool_registry.py` | Call tool->Verify result |
-| O004 | `O004_backup_restore.py` | Backup->Delete->Restore |
+| O001 | `O001_task_roundtrip.py` | Task file: exists, structured, writable, archive (static) |
+| O002 | `O002_memory_persistence.py` | Memory files: short-term, long-term, content (static) |
+| O003 | `O003_tool_registry.py` | Tool folder, scripts, docs, registry file (static) |
+| O004 | `O004_backup_restore.py` | Backup files, recycle bin, docs; no restore (static) |
 | O005 | `O005_config_validation.py` | Config files parseable? |
-| O006 | `O006_export_import.py` | Export->Import data |
+| O006 | `O006_export_import.py` | Export/import folders, scripts, formats, docs (static) |
 
 ### Execution
 
 ```bash
-cd tests/AUSGABE
+cd testing/o_tests
 python run_o_tests.py "C:\Path\To\System"
 ```
 
-**Result Format:** JSON under `tests/ERGEBNISSE/<system>/O_TEST_<system>_<date>.json`
+**Result Format:** JSON under `output/<system>/O_TEST_<system>_<date>.json`
 
 ---
 
@@ -137,8 +136,8 @@ python run_o_tests.py "C:\Path\To\System"
 
 **Characteristics:** Internal, subjective, process-oriented, time-measured
 **Output:** Timestamps/durations, ratings (1–5), free text
-**Task Definitions:** `tests/ERFAHRUNG/AUFGABEN/E001-E010_*.txt`
-**Prompt Template:** `tests/ERFAHRUNG/PROMPT_TEMPLATE.txt`
+**Task Definitions:** `testing/e_tests/AUFGABEN/E001-E010_*.txt`
+**Prompt Template:** `testing/e_tests/PROMPT_TEMPLATE.txt`
 
 | ID | Name | Evaluates |
 |---|---|---|
@@ -297,7 +296,7 @@ IMMEDIATE ABORT:
 
 ## 9. Result Format
 
-Results are stored as JSON under: `tests/ERGEBNISSE/<system>/`
+Results are stored as JSON under: `output/<system>/`
 
 **Naming Convention:**
 - B-Tests: `B_TEST_<system>_<date>.json`
@@ -356,7 +355,7 @@ Test results can also be stored in SQLite:
 - **Schema:** `tests/test_schema.sql`
 - **Populate:** `python tests/populate_tests.py`
 - **Query:** `python tests/query_tests.py`
-- **Database:** `tests/test_library.db`
+- **Database:** `testing/test_library.db`
 
 ---
 
@@ -395,7 +394,7 @@ Every system is evaluated across these 12 functional areas:
 - [ ] Abort criteria monitored on failure
 
 ### After Testing
-- [ ] Result JSON saved under `tests/ERGEBNISSE/<system>/`
+- [ ] Result JSON saved under `output/<system>/`
 - [ ] `TEST_MEMORY.txt` updated (for multi-part tests)
 - [ ] For comparison runs: update synopsis (see `comparation_workflow.md`)
 

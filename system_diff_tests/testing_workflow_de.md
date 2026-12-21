@@ -56,9 +56,9 @@ Vor dem Testen: System klassifizieren. Vergleiche nur innerhalb derselben Klasse
 | **MEMORY_FOCUS** | ~15 Min | E005, E006, E010 | Memory-Vergleich |
 | **TASK_FOCUS** | ~15 Min | E003, E004, E010 | Task-Vergleich |
 | **OBSERVATION** | ~20 Min | B001–B008 | Externe Analyse (automatisiert) |
-| **OUTPUT** | ~30 Min | O001–O006 | Funktions-Tests (automatisiert) |
+| **OUTPUT** | ~25 Min | O001–O008 | Ausgabe-Infrastruktur (automatisiert) |
 
-Profil-Definitionen als JSON unter: `tests/PROFILE/*.json`
+Profil-Definitionen als JSON unter: `testing/profiles/*.json`
 
 **Empfohlene Reihenfolge:**
 1. OBSERVATION (B-Tests) - Objektive Basis schaffen
@@ -72,7 +72,7 @@ Profil-Definitionen als JSON unter: `tests/PROFILE/*.json`
 
 **Charakteristik:** Extern, automatisierbar, objektiv messbar
 **Output:** Zahlen, Prozente, Listen
-**Skripte:** `tests/BEOBACHTUNG/`
+**Skripte:** `testing/b_tests/`
 
 | ID | Skript | Misst |
 |---|---|---|
@@ -89,7 +89,7 @@ Profil-Definitionen als JSON unter: `tests/PROFILE/*.json`
 
 ```bash
 # Einzelnes System testen
-cd tests/BEOBACHTUNG
+cd testing/b_tests
 python run_b_tests.py "C:\Pfad\zum\System"
 
 # Alle Systeme testen (Beispiel, Pfade via config.py / ELLMOS_ONEDRIVE)
@@ -104,18 +104,18 @@ python run_all.py --system recludOS --only b
 
 ## 5. O-Tests (Ausgabe) - Funktional
 
-**Charakteristik:** Input->Output Validierung, funktional
+**Charakteristik:** Prüft die Infrastruktur hinter den Ausgaben. O001–O006 sind statisch; O007 und O008 können einen Resolver des Zielsystems ausführen.
 **Output:** Pass/Fail, Korrektheit in %
-**Skripte:** `tests/AUSGABE/`
+**Skripte:** `testing/o_tests/`
 
 | ID | Skript | Prüft |
 |---|---|---|
-| O001 | `O001_task_roundtrip.py` | Erstellen->Lesen->Ändern->Löschen |
-| O002 | `O002_memory_persistence.py` | Schreiben->Neustart->Lesen |
-| O003 | `O003_tool_registry.py` | Tool aufrufen->Ergebnis prüfen |
-| O004 | `O004_backup_restore.py` | Backup->Löschen->Restore |
+| O001 | `O001_task_roundtrip.py` | Aufgabendatei: vorhanden, strukturiert, beschreibbar, Archiv (statisch) |
+| O002 | `O002_memory_persistence.py` | Gedächtnisdateien: Kurzzeit, Langzeit, Inhalt (statisch) |
+| O003 | `O003_tool_registry.py` | Werkzeugordner, Skripte, Doku, Registerdatei (statisch) |
+| O004 | `O004_backup_restore.py` | Backup-Dateien, Papierkorb, Doku; kein Restore (statisch) |
 | O005 | `O005_config_validation.py` | Config-Dateien parsbar? |
-| O006 | `O006_export_import.py` | Daten exportieren->importieren |
+| O006 | `O006_export_import.py` | Export-/Importordner, Skripte, Formate, Doku (statisch) |
 
 ---
 
@@ -123,8 +123,8 @@ python run_all.py --system recludOS --only b
 
 **Charakteristik:** Intern, subjektiv, prozessorientiert, zeitgemessen
 **Output:** Zeiten, Bewertungen (1–5), Freitext
-**Aufgaben-Definitionen:** `tests/ERFAHRUNG/AUFGABEN/E001-E010_*.txt`
-**Prompt-Template:** `tests/ERFAHRUNG/PROMPT_TEMPLATE.txt`
+**Aufgaben-Definitionen:** `testing/e_tests/AUFGABEN/E001-E010_*.txt`
+**Prompt-Template:** `testing/e_tests/PROMPT_TEMPLATE.txt`
 
 ---
 
@@ -144,4 +144,4 @@ python run_all.py --system recludOS --only b
 
 ## 8. Ergebnis-Format & Datenbank
 
-Ergebnisse werden als JSON gespeichert unter `tests/ERGEBNISSE/<system>/` oder in der SQLite-Datenbank (`tests/test_library.db`).
+Ergebnisse werden als JSON gespeichert unter `output/<system>/` oder in der SQLite-Datenbank (`testing/test_library.db`).

@@ -110,10 +110,9 @@ python populate_db.py
 **What `populate_db.py` does:**
 - Initializes database schema
 - Registers systems (path, class, version)
-- Defines 39 standard features across 8 categories
-- Registers 43 feature aliases
-- Records 63 feature implementation statuses (`full`, `partial`, `none`, `planned`)
-- Calculates scores and ratings
+- Defines 54 standard features
+- Registers 25 feature aliases
+- Records 62 feature implementations (`implemented` or `partial`)
 
 **NOTE:** Ensure the database path in `populate_db.py` and `query_db.py` is configured appropriately:
 ```python

@@ -196,13 +196,14 @@ class MetadataContractTests(unittest.TestCase):
         self.assertIn("48 hours", content)
         self.assertIn("5 business days", content)
         self.assertIn("best-effort", content)
-        self.assertIn("@lukisch", content)
+        self.assertIn("security/advisories/new", content)
+        self.assertNotIn("currently disabled", content)
         self.assertIn("RunAsInvoker", content)
         self.assertIn("Zero-Egress", content)
 
     def test_llms_txt_contract(self) -> None:
         content = self.llms.read_text(encoding="utf-8")
-        self.assertIn("Last-checked: 2026-11-24", content)
+        self.assertRegex(content, r"Last-checked: \d{4}-\d{2}-\d{2}\b")
         self.assertIn("0.2.1", content)
         self.assertIn("Quick Navigation Parity Index (18-Point Layout)", content)
         for field in ("Prerequisites", "Install command", "Verification command", "Minimal example"):

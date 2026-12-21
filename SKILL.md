@@ -4,7 +4,7 @@ version: 0.2.1
 type: skill
 author: Lukas Geiger
 created: 2026-06-18
-updated: 2026-11-24
+updated: 2026-12-21
 anthropic_compatible: true
 standalone: true
 category: testing
@@ -24,7 +24,7 @@ Use this module when an LLM should evaluate a local LLM-OS, agent hub, or SKILL.
 ## What It Provides
 
 - B-tests: automated observation tests for inventory, structure, naming, docs, code metrics, dependencies, and age.
-- O-tests: functional output tests for task, memory, tool registry, backup, config, and export/import surfaces.
+- O-tests: static infrastructure checks for task, memory, tool registry, backup, config, and export/import surfaces (O001-O006), plus module and stack resolver contracts that may execute target scripts (O007-O008).
 - E-tests: manual experience tasks for orientation, memory, task workflows, tool use, recovery, and session startup.
 - Battery runner: curated checklist-style batteries under `tests/batteries/`.
 - Optional browser helpers: Playwright wrappers under `system_diff_tests/testing/playwright/`.
