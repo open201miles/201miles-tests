@@ -45,6 +45,7 @@ BACH_KONTEXT/
 system_diff_tests/output/
 tests/results/
 tests/interpretations/
+_after-care/
 MARKETING-LOG.txt
 *MARKETING-LOG.txt
 TODO.md
