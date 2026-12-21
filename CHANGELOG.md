@@ -8,6 +8,25 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed (full after-care, 2026-12-21)
+- `run_external.py`: an unknown `--profile` no longer falls back to STANDARD while labelling the result with the requested name; it exits with code 2. The documented profiles `OBSERVATION` and `OUTPUT` now work, and `--help` prints the usage.
+- `mapping/populate_db.py`: creates the schema itself. On a fresh clone it failed with `no such table: systems`.
+- `mapping/query_db.py`: unknown commands exit with code 2 instead of 0; `--help` prints the usage.
+- Documentation: clone instructions entered a directory that does not exist (`cd ellmos-tests` after cloning `201miles-tests`), and the README showed `query_db.py` options that never existed.
+
+### Changed (documentation matches the code, 2026-12-21)
+- O001–O006 are described as what they are: static infrastructure checks. The README had promised performed task roundtrips, session restarts, and backup restores. O007/O008 are named as the only tests that execute code of the target system, without a sandbox.
+- B-test criteria, profile tables, and workflow paths corrected against the implementation.
+- Comparison with other tools rewritten: Promptfoo, DeepEval, and Inspect AI all support local models; the previous table claimed they require an LLM API.
+- Security: Private Vulnerability Reporting is enabled and is now the documented channel; response times are best-effort targets throughout.
+- Liability notice worded conditionally (§§ 521, 523, 524 BGB).
+- Ecosystem links and organization metadata point to `open201miles`.
+
+### Added (2026-12-21)
+- Apache-2.0 license text, notices, and SBOM entry for the Playwright helpers derived from `anthropics/skills`.
+- `tests/test_documented_behaviour.py`: checks documented commands, profiles, clone instructions, and test counts against the code (46 tests in total).
+- `.gitattributes` pinning LF line endings.
+
 ### Changed (Path A Repository Hygiene & CI Hardening, 2026-11-24)
 - **Packaging & PEP 621/639**: Added `[tool.setuptools.packages.find]` (`include = ["system_diff_tests*"]`) in `pyproject.toml` and `MANIFEST.in` to eliminate flat-layout package collisions; added `[project.optional-dependencies]` (`dev`, `browser`), `Contributing` and `Code of Conduct` URLs, and removed the tracked `Marketing Log` URL.
 - **Pytest & Ruff Hardening**: Configured `--strict-markers`, `xfail_strict = true`, `asyncio_default_fixture_loop_scope = "function"`, and `norecursedirs` (`.pytest_temp*`, `testing`, outputs) without relative `--basetemp` in `pytest.ini` and `pyproject.toml`; added scoped `[tool.ruff.lint]` rules and resolved lint findings in `tests/`.

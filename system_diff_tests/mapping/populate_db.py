@@ -12,8 +12,13 @@ from config import DB_PATH as _DB_PATH, get_system_path
 
 DB_PATH = str(_DB_PATH)
 
+SCHEMA_PATH = Path(__file__).resolve().parent / "schema.sql"
+
 conn = sqlite3.connect(DB_PATH)
 cursor = conn.cursor()
+
+# Schema anlegen (CREATE ... IF NOT EXISTS), sonst scheitert ein frischer Klon
+cursor.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
 # ═══════════════════════════════════════════════════════════════════════════
 # SYSTEME

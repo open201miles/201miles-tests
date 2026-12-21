@@ -3,6 +3,8 @@
 - Source lineage: BACH `system/tools/testing/playwright`
 - Original upstream noted by BACH: `anthropics/skills`, `skills/webapp-testing/`, commit `a5bcdd7`, Apache-2.0
 - Module integration: adapted for ellmos-tests on 2026-06-18
+- License: Apache-2.0, full text in [LICENSE.txt](LICENSE.txt). These helpers are **not** covered by the
+  repository's MIT license.
 
 ## Changes From BACH Copy
 

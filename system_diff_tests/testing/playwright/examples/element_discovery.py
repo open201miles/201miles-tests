@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Derived from anthropics/skills (skills/webapp-testing, commit a5bcdd7).
+# Modified for this repository; see PROVENANCE.md and LICENSE.txt in this package.
 """Print basic interactive elements from a page and save a screenshot."""
 
 from __future__ import annotations

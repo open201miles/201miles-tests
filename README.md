@@ -10,12 +10,12 @@
 [![Version](https://img.shields.io/badge/Version-0.2.1-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Test definitions](https://img.shields.io/badge/Test_definitions-26_B%2FO%2FE-orange)](system_diff_tests/)
-[![Automated suite](https://img.shields.io/badge/Automated_suite-38_tests-brightgreen)](tests/)
+[![Automated suite](https://img.shields.io/badge/Automated_suite-46_tests-brightgreen)](tests/)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt_%7C_SKILL.md-blueviolet)](llms.txt)
 [![Security: RunAsInvoker](https://img.shields.io/badge/Security-RunAsInvoker-blue)](SECURITY.md)
 [![Privacy: Zero Egress](https://img.shields.io/badge/Privacy-Zero_Egress-blue)](THIRD_PARTY_LICENSES.md)
-[![SLA: 48h Response](https://img.shields.io/badge/SLA-48h_Response-blue)](SECURITY.md)
-[![Organization: ellmos-ai](https://img.shields.io/badge/Org-ellmos--ai-blue)](https://github.com/ellmos-ai)
+[![Security reports: private](https://img.shields.io/badge/Security_reports-private-blue)](SECURITY.md)
+[![Organization: open201miles](https://img.shields.io/badge/Org-open201miles-blue)](https://github.com/open201miles)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-blue)](https://github.com/open-bricks)
 
 ---
@@ -26,11 +26,11 @@
 |---|---|---|
 | 01 | [Overview & Core Philosophy](#overview) | Tri-modal B/O/E evaluation framework |
 | 02 | [Target Personas & Use Cases](#personas) | High-intent use cases for architects and evaluators |
-| 03 | [Comparative Matrix](#comparative-matrix) | 10 dimensions vs. 4 industry alternatives |
+| 03 | [Comparative Matrix](#comparative-matrix) | What this tool covers next to model-output evaluators |
 | 04 | [System Architecture Topology](#architecture) | 5-layer topology diagram (Mermaid) |
 | 05 | [Evaluation Lifecycle](#lifecycle) | Complete execution workflow (Mermaid) |
 | 06 | [B-Tests: Observation Battery](#b-tests) | 8 automated static audits (B001–B008) |
-| 07 | [O-Tests: Output Battery](#o-tests) | 8 functional contract tests (O001–O008) |
+| 07 | [O-Tests: Output Battery](#o-tests) | 6 static infrastructure checks + 2 executing contract tests |
 | 08 | [E-Tests: Experience Battery](#e-tests) | 10 qualitative UX & cognitive tasks (E001–E010) |
 | 09 | [7 Evaluation Dimensions](#dimensions) | Multi-dimensional scoring methodology (D1–D7) |
 | 10 | [Test Execution Profiles](#profiles) | Tailored execution profiles for varied scenarios |
@@ -39,8 +39,8 @@
 | 13 | [System Classification](#classification) | SKILL, AGENT/HUB, and TEXT-OS categories |
 | 14 | [Quick Start & CLI Reference](#quickstart) | Installation and immediate command reference |
 | 15 | [Project Structure](#structure) | Repository layout and canonical paths |
-| 16 | [Ecosystem Integration](#ecosystem) | Integration with BACH, ellmos-ai, and open-bricks |
-| 17 | [Security & 48h Response SLA](#security) | Unprivileged RunAsInvoker and security SLA |
+| 16 | [Ecosystem Integration](#ecosystem) | Related open201miles projects |
+| 17 | [Security](#security) | Execution model, limits, and private reporting |
 | 18 | [Statutory Notice & Disclaimer](#liability) | § 521 BGB German statutory notice & MIT license |
 
 ---
@@ -52,7 +52,7 @@
 
 Evaluating autonomous agent environments presents challenges that traditional unit tests and simple prompt evaluations cannot address:
 - **Structural integrity**: Does the agent system expose valid manifests, standard skill schemas, and consistent directory layouts?
-- **Deterministic output**: Do tool registrations, session checkpoints, state persistence, module findability, and export routines reliably succeed?
+- **Output infrastructure**: Are the surfaces for tasks, memory, tools, backups, configuration, and export present and well-formed, and do module and stack resolvers work when called?
 - **Cognitive experience**: How does the agent navigate workspaces, recover from syntax errors, and manage task contexts without disorientation?
 
 To solve this, `ellmos-tests` introduces the **Tri-Modal B/O/E Testing Methodology**:
@@ -63,9 +63,9 @@ To solve this, `ellmos-tests` introduces the **Tri-Modal B/O/E Testing Methodolo
 +--------------------+---------------------+------------------------------+
 | B-Tests            | O-Tests             | E-Tests                      |
 | OBSERVATION        | OUTPUT              | EXPERIENCE                   |
-| "What exists?"     | "Does it work?"     | "How does it perform/feel?"  |
-| 8 Static Audits    | 8 Contract Checks   | 10 Qualitative UX Tasks      |
-| Automated & Fast   | Functional & Strict | Human or LLM Evaluator       |
+| "What exists?"     | "Is it in place?"   | "How does it perform/feel?"  |
+| 8 Static Audits    | 6 Static + 2 Live   | 10 Qualitative UX Tasks      |
+| Automated & Fast   | Automated           | Human or LLM Evaluator       |
 +--------------------+---------------------+------------------------------+
 ```
 
@@ -79,40 +79,36 @@ Machine-readable architecture instructions, capabilities, and navigation paths a
 `ellmos-tests` is tailored for four key practitioner personas:
 
 - **`[PERSONA-01]` LLM-OS Architect & System Designer**
-  *Intent*: Validating structural invariants, memory persistence mechanisms, and tool routing for complex agent frameworks (e.g. BACH, recludOS, custom agent operating systems).
+  *Intent*: Checking structure, memory and task infrastructure, and tool registration of complex agent frameworks (e.g. BACH, recludOS, custom agent operating systems).
   *Key Tools*: B-Tests (B001–B008), Feature Mapping DB (`system_diff_tests/mapping/`), `config.py`.
 
 - **`[PERSONA-02]` AI Agent Framework Evaluator & Benchmarker**
-  *Intent*: Generating objective comparative quality scores across agent frameworks across 7 cognitive dimensions (Onboarding, Navigation, Memory, Tasks, Communication, Tools, Error Recovery).
+  *Intent*: Generating comparable scores for agent frameworks across 7 dimensions (Onboarding, Navigation, Memory, Tasks, Communication, Tools, Error Recovery).
   *Key Tools*: Synopsis Generator, 7-Dimension Rating Engine (D1–D7), Execution Profiles (`FULL`, `STANDARD`).
 
 - **`[PERSONA-03]` Autonomous Agent QA & CI/CD Engineer**
   *Intent*: Integrating deterministic smoke tests and regression batteries into automated GitHub Actions pipelines without external API costs or rate-limiting.
-  *Key Tools*: Battery Runner (`tests/run_batteries.py`), `release_smoke` battery, 38 automated regression & contract tests.
+  *Key Tools*: Battery Runner (`tests/run_batteries.py`), `release_smoke` battery, 46 automated regression & contract tests.
 
 - **`[PERSONA-04]` Enterprise LLM Integrator & Compliance Auditor**
-  *Intent*: Auditing third-party agent modules for zero network egress, unprivileged local execution (`RunAsInvoker`), and clear license boundaries.
-  *Key Tools*: `THIRD_PARTY_LICENSES.md`, `O007_module_findability.py`, `O008_stack_composition.py`.
+  *Intent*: Taking a first inventory of third-party agent modules: external imports, hardcoded paths, documentation gaps, and module or stack catalogs. This is not a security or license audit.
+  *Key Tools*: `B005_documentation_check.py`, `B007_dependencies.py`, `O007_module_findability.py`, `O008_stack_composition.py`.
 
 ---
 
 <a id="comparative-matrix"></a><a id="vergleichsmatrix"></a>
 ## 03. Comparative Matrix vs. Alternatives
 
-The table below demonstrates how `ellmos-tests` compares against existing evaluation and prompt testing tools, mapped to our core governance invariants (`INV-LOCAL-01` through `INV-SLA-10`):
+`ellmos-tests` looks at the **system around the model**: files, documentation, registries, and workflows. Promptfoo, DeepEval, and Inspect AI evaluate **model or agent output**. They answer a different question and combine well with this project.
 
-| Evaluation Dimension | Invariant | ellmos-tests | Promptfoo | DeepEval / Ragas | Inspect AI | Manual / Ad-hoc |
-|---|---|---|---|---|---|---|
-| **Tri-Modal B/O/E Architecture** | `INV-LOCAL-01` | **Full (B + O + E)** | Output only | Metric output only | Task output only | Unstandardized |
-| **Native SKILL.md & LLM-OS Binding** | `INV-LOCAL-02` | **Native First-Class** | None (Prompts) | None (RAG / LLM) | Partial (Agents) | Ad-hoc |
-| **Zero-Egress Local Execution** | `INV-LOCAL-03` | **100% Offline** | Requires LLM API | Requires LLM API | Requires LLM API | Variable |
-| **SQLite Feature DB & Gap Analysis** | `INV-LOCAL-04` | **Built-in (50+ dims)** | None | None | Benchmark suites | None |
-| **Curated Batteries & Profile Engine**| `INV-LOCAL-05` | **Built-in Profiles** | Test matrices | Test cases | Python tasks | Manual text files |
-| **Module Findability & Stack Composing**| `INV-LOCAL-06`| **Built-in (O007/O008)**| None | None | None | None |
-| **Standard Library First (Zero Heavy C-Ext)**| `INV-LOCAL-07` | **100% Stdlib Core** | Node.js ecosystem| PyTorch / Heavy deps | Python ecosystem | Minimal |
-| **Unprivileged RunAsInvoker Mode** | `INV-LOCAL-08` | **Guaranteed** | User space | User space | User space | Unknown |
-| **Multi-Device Sync & Lock Resilience** | `INV-LOCAL-09` | **Fail-Closed & Safe**| N/A | N/A | N/A | Prone to conflict |
-| **Formal Security Response SLA (48h)** | `INV-SLA-10` | **48h / 5d Triage** | Best effort | Best effort | Community | None |
+| Aspect | ellmos-tests | Promptfoo | DeepEval | Inspect AI |
+|---|---|---|---|---|
+| **Object under test** | Folder of a SKILL.md system or agent hub | Prompts, models, RAG pipelines | LLM applications and agents | Models and agents on tasks |
+| **Model needed** | None for B/O tests; E-tests need an LLM or a human | Yes, for model evaluations | Yes, for LLM-judged metrics | Yes |
+| **Local models** | Not applicable to B/O tests | Supported, e.g. [Ollama](https://www.promptfoo.dev/docs/providers/ollama/) | Supported, e.g. [Ollama](https://deepeval.com/integrations/models/ollama) | Supported, e.g. [Ollama, vLLM](https://inspect.aisi.org.uk/providers.html) |
+| **Runtime** | Python standard library | Node.js | Python packages | Python packages |
+
+Statements about other projects follow their public documentation, checked on 2026-12-21. Product names belong to their respective owners; there is no affiliation. Corrections are welcome as an issue.
 
 ---
 
@@ -137,7 +133,7 @@ flowchart TD
 
     subgraph Battery["B / O / E Tri-Modal Testing Battery"]
         B1["B-Tests (Observation)<br/>Static Audit: B001–B008"]
-        B2["O-Tests (Output)<br/>Functional Contracts: O001–O008"]
+        B2["O-Tests (Output)<br/>Infrastructure O001–O006, live contracts O007–O008"]
         B3["E-Tests (Experience)<br/>Evaluative Tasks: E001–E010"]
     end
 
@@ -183,9 +179,10 @@ sequenceDiagram
     Target-->>Engine: Static file tree and manifest data
     Engine->>Runner: Aggregate B-Test results
 
-    Runner->>Engine: Dispatch Functional phase (O-Tests)
-    Engine->>Target: Invoke CLI commands, task roundtrips, module resolver (O001-O008)
-    Target-->>Engine: Subprocess stdout, exit codes, state persistence
+    Runner->>Engine: Dispatch Output phase (O-Tests)
+    Engine->>Target: Inspect task, memory, tool, backup, config, export files (O001-O006)
+    Engine->>Target: Call module and stack resolver if present (O007-O008)
+    Target-->>Engine: File evidence, resolver stdout, exit codes
     Engine->>Runner: Aggregate O-Test results
 
     opt Subjective Experience Evaluation (E-Tests)
@@ -194,9 +191,13 @@ sequenceDiagram
         Dev-->>Engine: Record cognitive load and rating (1-5 scale)
     end
 
-    Runner->>DB: Ingest ratings into 7 dimensions (D1-D7)
-    DB->>Report: Compute cross-system synopsis and gap analysis
-    Report-->>Dev: Generate final Markdown and JSON audit report
+    Runner-->>Dev: Write JSON results to the output folder
+
+    opt Cross-system comparison (separate commands)
+        Dev->>Report: Run compare_systems.py on stored results
+        Dev->>DB: Run query_db.py for feature matrix and gaps
+        Report-->>Dev: Markdown synopsis
+    end
 ```
 
 ---
@@ -208,32 +209,34 @@ B-Tests perform static, automated external observation of the system without exe
 
 | Test ID | Name | Focus | Validation Criterion |
 |---|---|---|---|
-| **B001** | `file_inventory` | File Presence & Inventory | Discovers files, categorizes extensions, flags missing critical manifests. |
-| **B002** | `format_consistency` | File Formats & Encoding | Audits UTF-8 compliance, CRLF/LF normalization, markdown syntax. |
+| **B001** | `file_inventory` | File Presence & Inventory | Counts files and sizes, groups them by category, lists entry files such as `SKILL.md` and `README.md`. |
+| **B002** | `format_consistency` | File Formats & Encoding | Checks UTF-8 readability, Markdown header style, file-name style, and JSON indentation. |
 | **B003** | `directory_depth` | Structural Topology | Analyzes directory hierarchy depth and flags over-nested paths. |
-| **B004** | `naming_analysis` | Naming Conventions | Checks for uniform snake_case or kebab-case nomenclature. |
-| **B005** | `documentation_check` | Documentation Coverage | Confirms presence of README, SKILL.md, AGENTS.md, and licenses. |
-| **B006** | `code_metrics` | Code Volume & Density | Calculates lines of code, comment density, and function length. |
-| **B007** | `dependency_scan` | Dependency Footprint | Checks external requirements, virtual environment isolation, and license compatibility. |
-| **B008** | `age_analysis` | Timestamp Analysis | Scans modification dates for stale artifacts and abandoned modules. |
+| **B004** | `naming_analysis` | Naming Conventions | Classifies names (snake_case, kebab-case, PascalCase, ...) and scores consistency. |
+| **B005** | `documentation_check` | Documentation Coverage | Looks for `SKILL.md`, README, and CHANGELOG, README coverage of top-level folders, and basic SKILL sections. |
+| **B006** | `code_metrics` | Code Volume & Density | Counts code, comment, and blank lines per language; lists the largest files. |
+| **B007** | `dependencies` | Dependency Footprint | Lists package files, external Python/JS imports, URLs, and hardcoded paths. Licenses are not evaluated. |
+| **B008** | `age_analysis` | Timestamp Analysis | Evaluates modification dates: recent activity, oldest files, age distribution. |
 
 ---
 
 <a id="o-tests"></a><a id="o-tests-ausgabe"></a>
 ## 07. O-Tests: Output Battery (O001–O008)
 
-O-Tests evaluate functional input-to-output correctness through isolated CLI subprocesses:
+O-Tests check whether the infrastructure behind a system's output is in place. **O001–O006 are static**: they read files and metadata and do not create tasks, store memories, or restore backups. **O007 and O008 also run code of the target system** when it ships a resolver that follows the known CLI contract, so point them only at systems you trust.
 
-| Test ID | Name | Focus | Functional Verification |
+| Test ID | Name | Mode | What is checked |
 |---|---|---|---|
-| **O001** | `task_roundtrip` | Task Lifecycle | Creates, updates, lists, and completes a task via CLI. |
-| **O002** | `memory_persistence` | Memory Persistence | Stores memory item, terminates session, restarts, and verifies recall. |
-| **O003** | `tool_registry` | Tool Registration | Verifies tool discovery, parameter schema validation, and tool execution. |
-| **O004** | `backup_restore` | Backup & Recovery | Tests system state snapshot export and atomic restoration. |
-| **O005** | `config_validation` | Configuration Parsing | Injects invalid configs and checks graceful fallback and descriptive errors. |
-| **O006** | `export_import` | Data Interchange | Validates portable JSON/YAML import and export integrity. |
-| **O007** | `module_findability`| Module Catalog Contract| Verifies module registry, capability declarations, and `resolve <id>` CLI. |
-| **O008** | `stack_composition` | Stack Manifest Contract| Verifies stack recipes, cross-manifest links, and `resolve <manifest>` CLI. |
+| **O001** | `task_roundtrip` | static | Task file exists, has a recognizable structure, is writable, and has an archive or history. |
+| **O002** | `memory_persistence` | static | Memory folder, short-term and long-term files with content; a database is a bonus. |
+| **O003** | `tool_registry` | static | Tool folder, tool scripts, tool documentation, registry file. |
+| **O004** | `backup_restore` | static | Backup folder and files, recycle-bin convention, backup documentation. No restore is performed. |
+| **O005** | `config_validation` | static | Configuration files exist and can be parsed. |
+| **O006** | `export_import` | static | Export and import folders, export scripts, standard formats, documentation. |
+| **O007** | `module_findability` | static + live | Module catalog and capability declarations; calls `resolve <id>` if a known resolver exists. |
+| **O008** | `stack_composition` | static + live | Stack catalog and manifest links; calls `resolve <manifest>` if a known composer exists. |
+
+The names of O001–O006 are historical and describe the capability, not a performed roundtrip.
 
 ---
 
@@ -281,18 +284,30 @@ Results are synthesized across seven dimensions on a 1.0–5.0 scale:
 <a id="profiles"></a><a id="ausfuehrungsprofile"></a>
 ## 10. Test Execution Profiles
 
-`ellmos-tests` offers execution profiles for varying time budgets and testing goals:
+**Automated profiles** run B- and O-tests from the command line:
 
-| Profile | Target Time | Included Tests | Ideal Use Case |
-|---|---|---|---|
-| **QUICK** | ~10 min | E001, E002, E010 | First-pass assessment and quick triage |
-| **STANDARD** | ~25 min | 9 E-Tests (excl. E008) | Balanced operational evaluation |
-| **FULL** | ~40 min | All 10 E-Tests + B + O | Comprehensive system audit |
-| **MEMORY_FOCUS** | ~15 min | E005, E006, E010 | Comparing memory persistence architectures |
-| **TASK_FOCUS** | ~15 min | E003, E004, E010 | Benchmarking task management workflows |
-| **OBSERVATION** | ~20 min | B001–B008 | 100% automated static analysis (CI-ready) |
-| **OUTPUT** | ~35 min | O001–O008 | 100% automated functional contract audit |
-| **MODULE_STACK_FOCUS**| ~5 min | O007, O008 | Focused check for module catalogs and stack recipes |
+| Profile | `run_external.py` | `test_runner.py` |
+|---|---|---|
+| **QUICK** | all B-tests | B001 + O001 |
+| **STANDARD** (default) | all B- and O-tests | B001–B005 + O001–O003 |
+| **FULL** | all B- and O-tests, E-tests marked as manual | all B- and O-tests |
+| **OBSERVATION** | all B-tests | all B-tests |
+| **OUTPUT** | all O-tests | all O-tests |
+| **MODULE_STACK_FOCUS** | not available | O007 + O008 |
+
+```bash
+python system_diff_tests/testing/run_external.py "/path/to/target/system" --profile OBSERVATION
+python system_diff_tests/testing/test_runner.py "/path/to/target/system" --profile MODULE_STACK_FOCUS
+```
+
+**Manual E-test profiles** are task lists for an LLM or a human evaluator, defined as JSON in `system_diff_tests/testing/t_profiles/`. Some share a name with an automated profile but contain different tests:
+
+| Profile | Planned time | E-tests |
+|---|---|---|
+| **QUICK** | ~8 min | E001, E002, E010 |
+| **STANDARD** | ~25 min | all except E008 |
+| **MEMORY_FOCUS** | ~15 min | E005, E006, E010 |
+| **TASK_FOCUS** | ~15 min | E003, E004, E010 |
 
 ---
 
@@ -306,10 +321,15 @@ Results are synthesized across seven dimensions on a 1.0–5.0 scale:
 - **Synopsis Generator**: Compares two or more systems and outputs Markdown tables and JSON matrices.
 
 ```bash
-# Populate or inspect feature database
-python system_diff_tests/mapping/query_db.py --list-features
-python system_diff_tests/mapping/query_db.py --system BACH_v2_vanilla
+# Create and fill the database (54 features, 7 systems), then query it
+python system_diff_tests/mapping/populate_db.py
+python system_diff_tests/mapping/query_db.py matrix Memory
+python system_diff_tests/mapping/query_db.py synopsis task_system
+python system_diff_tests/mapping/query_db.py gaps recludOS
+python system_diff_tests/mapping/query_db.py profile recludOS
 ```
+
+The shipped data describes the maintainer's historical systems and serves as an example. Edit `populate_db.py` to register your own systems.
 
 ---
 
@@ -318,8 +338,8 @@ python system_diff_tests/mapping/query_db.py --system BACH_v2_vanilla
 
 The repository includes a machine-readable catalog of **50 user-oriented use cases** (`usecases.json`):
 - Tracks coverage status (`COVERED`, `PARTIAL`, `OPEN`) across modular skills.
-- Synchronized directly from system databases via `tools/usecases_sync.py`.
-- Enables continuous coverage auditing as new skills and modules are introduced.
+- Snapshot generated on 2026-06-22 from a BACH database via `tools/usecases_sync.py`; it is not updated automatically.
+- Regenerating it requires a local BACH installation.
 
 ---
 
@@ -344,7 +364,7 @@ Before running evaluations, target systems are classified to apply appropriate t
 ```bash
 # Clone the repository
 git clone https://github.com/open201miles/201miles-tests.git
-cd ellmos-tests
+cd 201miles-tests
 
 # No heavy dependencies required! Core testkit runs on standard library Python 3.10+
 ```
@@ -364,20 +384,21 @@ Install and verify https://github.com/open201miles/201miles-tests (prefer a rele
 # 1. Run automated static observation tests (B-Tests)
 python system_diff_tests/run_all.py "/path/to/target/system" --only b
 
-# 2. Run automated functional contract tests (O-Tests)
+# 2. Run automated output infrastructure tests (O-Tests)
 python system_diff_tests/run_all.py "/path/to/target/system" --only o
 
 # 3. Run full automated B + O battery against target system
 python system_diff_tests/run_all.py "/path/to/target/system"
 
-# 4. Use a preconfigured known system alias
-python system_diff_tests/run_all.py --system recludOS
+# 4. Use a system alias from system_diff_tests/config.py
+#    (the shipped aliases match the maintainer's folder layout; add your own there)
+python system_diff_tests/run_all.py --system <alias>
 
 # 5. List and execute curated checklist batteries
 python tests/run_batteries.py --list
 python tests/run_batteries.py --battery release_smoke --system-path "/path/to/target/system"
 
-# 6. Run repository regression suite (38 automated tests)
+# 6. Run repository regression suite (46 automated tests)
 python -m unittest discover -s tests -p "test_*.py"
 pytest -ra
 ```
@@ -388,7 +409,7 @@ pytest -ra
 ## 15. Project Structure
 
 ```
-ellmos-tests/
+201miles-tests/
 ├── SKILL.md                         # LLM-facing module instructions & boundaries
 ├── AGENTS.md                        # Agent entry instructions
 ├── ellmos-module.v2.json            # Canonical module manifest (schema v2)
@@ -398,10 +419,10 @@ ellmos-tests/
 ├── llms.txt                         # LLM context & architecture index
 ├── llm.txt                          # Compatibility pointer to llms.txt
 ├── LICENSE                          # MIT License
-├── THIRD_PARTY_LICENSES.md          # SBOM, RunAsInvoker guarantee & 10 invariants
+├── THIRD_PARTY_LICENSES.md          # SBOM, Apache-2.0 helpers & 10 invariants
 ├── CODE_OF_CONDUCT.md               # Bilingual community code of conduct
 ├── CONTRIBUTING.md                  # Bilingual contribution guidelines & DCO
-├── SECURITY.md                      # Security policy & 48h response SLA
+├── SECURITY.md                      # Security policy & private reporting
 ├── usecases.json                    # 50 machine-readable use cases catalog
 ├── system_diff_tests/
 │   ├── config.py                    # Central configuration and system path resolver
@@ -412,8 +433,9 @@ ellmos-tests/
 │   ├── testing/
 │   │   ├── run_external.py          # Compatibility runner with profile engine
 │   │   ├── b_tests/                 # B001–B008 observation test implementations
-│   │   ├── o_tests/                 # O001–O008 functional output implementations
+│   │   ├── o_tests/                 # O001–O008 output infrastructure implementations
 │   │   ├── e_tests/                 # E001–E010 qualitative experience prompts
+│   │   ├── playwright/              # Optional browser helpers (Apache-2.0)
 │   │   ├── profiles/                # Curated profile definitions
 │   │   └── t_profiles/              # Modular stack focus profiles (MODULE_STACK_FOCUS)
 │   └── mapping/
@@ -422,6 +444,7 @@ ellmos-tests/
 │       └── query_db.py              # Feature database query and diff generator
 ├── tests/
 │   ├── test_metadata.py             # Contract tests (PEP 621, URLs, anchors, diagrams)
+│   ├── test_documented_behaviour.py # Documentation checked against the code
 │   ├── test_config_paths.py         # Path resolution regression tests
 │   ├── test_module_surfaces.py      # Manifest and profile presence tests
 │   ├── test_public_readiness.py     # PII and privacy leak gate tests
@@ -438,34 +461,38 @@ ellmos-tests/
 <a id="ecosystem"></a><a id="oekosystem-integration"></a>
 ## 16. Ecosystem Integration
 
-`ellmos-tests` was originally extracted from the portable testing core of **BACH** (`system/tools/testing`) and has been established as the canonical feature source for B/O/E evaluation across the entire **ellmos-ai** organization and **open-bricks** umbrella:
+`ellmos-tests` was extracted from the testing core of [BACH](https://github.com/ellmos-ai/bach) (now the legacy system *mile200*) and is the maintained source for the B/O/E method in the [open201miles](https://github.com/open201miles) ecosystem. The Python package and module ID keep the name `ellmos-tests`; the repository is `201miles-tests`.
 
-- **BACH Integration**: BACH consumes `ellmos-tests` through an adapter layer, keeping core test logic decoupled from host-specific daemon lifecycles.
-- **Module Baukasten Compatibility**: Evaluates findability (`O007`) and composition (`O008`) for modular systems across `.TOPICS/.AI/.MODULES`.
-- **Ecosystem Umbrella**: Works alongside other ellmos modules (`session-checkpoint`, `condition-gates`, `mail-connector`, `claude-bridge`).
+- **[BACH](https://github.com/ellmos-ai/bach)** calls this repository through an adapter (`bach test`), so test logic is maintained in one place.
+- **[201miles-adaptive-installer](https://github.com/open201miles/201miles-adaptive-installer)** lists it in the developer and diagnostic tier.
+- **[system-explorer](https://github.com/open201miles/system-explorer)** maps which component provides which function. Use it when the B-tests show *that* something is missing and you need to know *what*.
+- **[system-auditor](https://github.com/open201miles/system-auditor)** bundles evidence-based audits across several machines, while this project scores one system folder at a time.
+- **[project-docs-template](https://github.com/open201miles/project-docs-template)** provides the documentation structure whose presence B005 checks.
 
 ---
 
 <a id="security"></a><a id="sicherheit-und-sla"></a>
-## 17. Security & 48h Response SLA
+## 17. Security
 
-`ellmos-tests` is built with defensible, local-first isolation:
+`ellmos-tests` runs locally with your own user rights:
 
-- **`RunAsInvoker` Non-Elevation**: Strictly executes in unprivileged user space. No admin/root required.
-- **Zero Network Egress**: The core test harness operates 100% offline without telemetry or analytics.
-- **48h Security SLA**: Inquiries and vulnerability reports submitted via GitHub Private Vulnerability Reporting receive an initial response within **48 hours** with a 5-day triage commitment.
-- **Invariant Preservation**: Guarantees all ten governance invariants `INV-LOCAL-01` through `INV-SLA-10`.
+- **No elevation (`RunAsInvoker`)**: No admin or root rights are requested.
+- **No network access by the test harness**: It sends no telemetry or test data. The optional Playwright helpers open the pages you name.
+- **Target code runs unsandboxed**: O007 and O008 may start a resolver script of the target system as a child process with a 30-second timeout. That is not a sandbox: the script has your user rights. Use `--only b` for systems you do not trust.
+- **Reports**: Please use [GitHub Private Vulnerability Reporting](https://github.com/open201miles/201miles-tests/security/advisories/new). Response targets are best effort, see [SECURITY.md](SECURITY.md).
 
 ---
 
 <a id="liability"></a><a id="haftungsausschluss"></a>
 ## 18. Statutory Notice & Disclaimer
 
-### Haftungsausschluss gem. § 521 BGB (German Civil Code)
+### Haftungsausschluss (German law)
 
-Dieses Open-Source-Software-Projekt wird **unentgeltlich als Schenkung** zur Verfügung gestellt. Die Haftung des Autors und der Beitragenden ist gemäß **§ 521 BGB** auf **Vorsatz und grobe Fahrlässigkeit** beschränkt. Eine Gewährleistung für Sach- und Rechtsmängel wird im gesetzlich zulässigen Umfang ausgeschlossen (§ 523, § 524 BGB).
+Dieses Open-Source-Projekt wird unentgeltlich bereitgestellt. Soweit deutsches Recht gilt und die Überlassung als Schenkung einzuordnen ist, haftet der Schenker nach **§ 521 BGB** nur für **Vorsatz und grobe Fahrlässigkeit**; für Rechts- und Sachmängel gelten §§ 523, 524 BGB. Zwingende gesetzliche Haftung bleibt unberührt.
+
+*In short: the software is provided free of charge. Where German gift law applies, liability is limited to intent and gross negligence; mandatory statutory liability is unaffected.*
 
 ### License
 
-Distributed under the terms of the **MIT License**. See [LICENSE](LICENSE) for full legal text.
+Distributed under the terms of the **MIT License**. See [LICENSE](LICENSE) for full legal text. The optional Playwright helpers are derived from Apache-2.0 code, see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 Copyright © 2026 Lukas Geiger.

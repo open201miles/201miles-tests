@@ -59,7 +59,7 @@ Damit bestätigen Sie, dass Sie das Recht haben, den Code unter der Projektlizen
 
 ```bash
 git clone https://github.com/open201miles/201miles-tests.git
-cd ellmos-tests
+cd 201miles-tests
 pip install -r requirements.txt
 python system_diff_tests/run_all.py "/pfad/zum/llm-os"
 ```
@@ -125,7 +125,7 @@ This certifies that you have the right to submit the code under the project lice
 
 ```bash
 git clone https://github.com/open201miles/201miles-tests.git
-cd ellmos-tests
+cd 201miles-tests
 pip install -r requirements.txt
 python system_diff_tests/run_all.py "/path/to/your/llm-os"
 ```

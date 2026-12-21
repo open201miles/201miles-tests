@@ -28,7 +28,21 @@ PROFILES = {
     "QUICK": {"b_tests": True, "o_tests": False, "e_tests": False},
     "STANDARD": {"b_tests": True, "o_tests": True, "e_tests": False},
     "FULL": {"b_tests": True, "o_tests": True, "e_tests": True},
+    "OBSERVATION": {"b_tests": True, "o_tests": False, "e_tests": False},
+    "OUTPUT": {"b_tests": False, "o_tests": True, "e_tests": False},
 }
+
+
+def _resolve_profile(profile: str) -> tuple[str, dict]:
+    """Return the normalized profile name and its config.
+
+    An unknown name is an error: falling back to STANDARD would run other suites
+    than requested and still label the result file with the requested name.
+    """
+    name = profile.upper()
+    if name not in PROFILES:
+        raise ValueError(f"unknown profile '{profile}'. Available: {', '.join(PROFILES)}")
+    return name, PROFILES[name]
 
 
 def _runner_path(kind: str) -> Path:
@@ -74,8 +88,7 @@ def _run_runner(kind: str, system_path: str, output_dir: Path) -> dict:
 
 def test_system(system_path: str, profile: str = "STANDARD") -> dict:
     """Run the selected profile against one system path."""
-    profile_name = profile.upper()
-    profile_config = PROFILES.get(profile_name, PROFILES["STANDARD"])
+    profile_name, profile_config = _resolve_profile(profile)
     system = Path(system_path).resolve()
     output_dir = OUTPUT_DIR / system.name
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -145,9 +158,16 @@ def main() -> None:
         if idx + 1 >= len(args):
             print("Error: --profile needs a value")
             sys.exit(2)
-        profile = args[idx + 1].upper()
+        try:
+            profile, _ = _resolve_profile(args[idx + 1])
+        except ValueError as exc:
+            print(f"Error: {exc}")
+            sys.exit(2)
         del args[idx : idx + 2]
 
+    if args and args[0] in ("-h", "--help"):
+        print(__doc__)
+        return
     if not args:
         print(__doc__)
         sys.exit(1)
