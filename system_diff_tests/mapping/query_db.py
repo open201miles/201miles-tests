@@ -289,7 +289,7 @@ def system_profile(system_name: str):
 if __name__ == "__main__":
     import sys
     
-    if len(sys.argv) < 2:
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         print("""
 BACH_STREAM Feature-Mapping Query Tool
 =====================================
@@ -336,4 +336,5 @@ Beispiele:
         else:
             system_profile(sys.argv[2])
     else:
-        print(f"Unbekannter Befehl: {cmd}")
+        print(f"Unbekannter Befehl: {cmd}. Hilfe: python query_db.py --help")
+        sys.exit(2)
