@@ -49,7 +49,7 @@ Optional packages are used solely for optional browser automation helpers and lo
 
 ## 5. Governance & System Invariants
 
-The following ten invariants are formally guaranteed and preserved across all releases:
+The following ten invariants are preserved across all releases:
 
 - **INV-LOCAL-01 (Tri-Modal Evaluation Methodology)**: System quality is assessed through three complementary perspectives: static Observation (B-Tests), functional Output (O-Tests), and UX Experience (E-Tests).
 - **INV-LOCAL-02 (Native LLM-OS & SKILL Binding)**: Native support for `SKILL.md`, `AGENTS.md`, and `ellmos-module.v2.json` declarations as first-class operating surfaces.
@@ -60,4 +60,4 @@ The following ten invariants are formally guaranteed and preserved across all re
 - **INV-LOCAL-07 (Standard-Library-First Architecture)**: Zero mandatory external runtime dependencies or heavy machine learning frameworks for core framework operation.
 - **INV-LOCAL-08 (Unprivileged RunAsInvoker Security)**: Strict non-elevated user-mode execution across all supported platforms.
 - **INV-LOCAL-09 (Multi-Device Sync & Lock Resilience)**: Clean separation of generated outputs, persistent state, and test configurations to resist cloud synchronization conflicts and file locks.
-- **INV-SLA-10 (Enterprise Security SLA & Triage)**: Formal 48-hour initial response SLA for privately reported security vulnerabilities with a 5-day triage commitment.
+- **INV-SLA-10 (Enterprise Security SLA & Triage)**: 48-hour initial response SLA for privately reported security vulnerabilities with a 5-day triage goal.

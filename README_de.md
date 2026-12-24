@@ -14,7 +14,6 @@
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt_%7C_SKILL.md-blueviolet)](llms.txt)
 [![Sicherheit: RunAsInvoker](https://img.shields.io/badge/Sicherheit-RunAsInvoker-blue)](SECURITY.md)
 [![Datenschutz: Zero Egress](https://img.shields.io/badge/Datenschutz-Zero_Egress-blue)](THIRD_PARTY_LICENSES.md)
-[![SLA: 48h Response](https://img.shields.io/badge/SLA-48h_Response-blue)](SECURITY.md)
 [![Organisation: ellmos-ai](https://img.shields.io/badge/Org-ellmos--ai-blue)](https://github.com/ellmos-ai)
 [![Dachorganisation: open-bricks](https://img.shields.io/badge/Dach-open--bricks-blue)](https://github.com/open-bricks)
 
@@ -26,7 +25,7 @@
 |---|---|---|
 | 01 | [Übersicht & Kernphilosophie](#uebersicht) | Tri-modales B/O/E-Evaluierungsframework |
 | 02 | [Ziel-Personas & Anwendungsfälle](#ziel-personas) | Hohe Relevanz für Architekten und Prüfer |
-| 03 | [Vergleichsmatrix](#vergleichsmatrix) | 10 Dimensionen gegenüber 4 Industriealternativen |
+| 03 | [Eigenschaften im Überblick](#vergleichsmatrix) | 10 Dimensionen |
 | 04 | [Systemarchitektur-Topologie](#architektur) | 5-Ebenen-Topologiediagramm (Mermaid) |
 | 05 | [Evaluierungslebenszyklus](#lebenszyklus) | Vollständiger Ausführungsablauf (Mermaid) |
 | 06 | [B-Tests: Beobachtungsbatterie](#b-tests-beobachtung) | 8 automatisierte statische Prüfungen (B001–B008) |
@@ -97,22 +96,20 @@ Maschinenlesbare Architekturanweisungen, Fähigkeiten und Navigationspfade sind 
 ---
 
 <a id="vergleichsmatrix"></a><a id="comparative-matrix"></a>
-## 03. Vergleichsmatrix gegenüber Alternativen
+## 03. Eigenschaften im Überblick
 
-Die folgende Tabelle stellt `ellmos-tests` gängigen Evaluierungs- und Testwerkzeugen gegenüber, zugeordnet zu unseren Governance-Invarianten (`INV-LOCAL-01` bis `INV-SLA-10`):
-
-| Evaluierungsdimension | Invariante | ellmos-tests | Promptfoo | DeepEval / Ragas | Inspect AI | Manuell / Skripte |
-|---|---|---|---|---|---|---|
-| **Tri-Modale B/O/E-Architektur** | `INV-LOCAL-01` | **Vollständig (B+O+E)**| Nur Output | Nur Metrik-Output | Nur Task-Output | Unstandardisiert |
-| **Natives SKILL.md & LLM-OS-Binding**| `INV-LOCAL-02`| **Nativ First-Class** | Keine (Prompts) | Keine (RAG/LLM) | Partiell (Agents) | Ad-hoc |
-| **Zero-Egress Lokale Ausführung** | `INV-LOCAL-03` | **100% Offline** | Benötigt LLM-API | Benötigt LLM-API | Benötigt LLM-API | Variabel |
-| **SQLite Feature-DB & Gap-Analyse**| `INV-LOCAL-04`| **Integriert (50+ Dims)**| Keine | Keine | Benchmark-Suiten| Keine |
-| **Kuratierte Batterien & Profile** | `INV-LOCAL-05` | **Profile integriert** | Testmatrizen | Testfälle | Python-Tasks | Manuelle Textdateien |
-| **Modulfindbarkeit & Stack-Aufbau** | `INV-LOCAL-06` | **Integriert (O007/8)**| Keine | Keine | Keine | Keine |
-| **Standard-Library First (0 C-Ext)**| `INV-LOCAL-07` | **100% Stdlib-Kern** | Node.js-Ökosystem| PyTorch / Schwer | Python-Ökosystem| Minimal |
-| **Rechtefreier RunAsInvoker-Modus** | `INV-LOCAL-08` | **Garantiert** | User-Space | User-Space | User-Space | Unbekannt |
-| **Multi-Device Sync & Lock-Schutz** | `INV-LOCAL-09` | **Fail-Closed sicher**| N/A | N/A | N/A | Konfliktanfällig |
-| **Formelles Sicherheits-SLA (48h)** | `INV-SLA-10` | **48h / 5 Tage Triage**| Best Effort | Best Effort | Community | Keine |
+| Evaluierungsdimension | Invariante | ellmos-tests |
+|---|---|---|
+| **Tri-Modale B/O/E-Architektur** | `INV-LOCAL-01` | **Vollständig (B+O+E)**|
+| **Natives SKILL.md & LLM-OS-Binding**| `INV-LOCAL-02`| **Nativ First-Class** |
+| **Zero-Egress Lokale Ausführung** | `INV-LOCAL-03` | **100% Offline** |
+| **SQLite Feature-DB & Gap-Analyse**| `INV-LOCAL-04`| **Integriert (50+ Dims)**|
+| **Kuratierte Batterien & Profile** | `INV-LOCAL-05` | **Profile integriert** |
+| **Modulfindbarkeit & Stack-Aufbau** | `INV-LOCAL-06` | **Integriert (O007/8)**|
+| **Standard-Library First (0 C-Ext)**| `INV-LOCAL-07` | **100% Stdlib-Kern** |
+| **Rechtefreier RunAsInvoker-Modus** | `INV-LOCAL-08` | **Garantiert** |
+| **Multi-Device Sync & Lock-Schutz** | `INV-LOCAL-09` | **Fail-Closed sicher**|
+| **Angestrebtes Sicherheits-SLA (48h)** | `INV-SLA-10` | **48h / 5 Tage Triage**|
 
 ---
 
@@ -453,7 +450,7 @@ ellmos-tests/
 
 - **Rechtefreier Modus (`RunAsInvoker`)**: Läuft strikt im unprivilegierten Benutzerkontext ohne Administrator- oder Root-Rechte.
 - **Zero-Egress Datenschutz**: Das Test-Harness arbeitet 100% offline ohne Telemetrie, Analyseübertragungen oder Remote-Abfragen.
-- **48h Sicherheits-SLA**: Über GitHub Private Vulnerability Reporting eingereichte Sicherheitsmeldungen erhalten innerhalb von **48 Stunden** eine qualifizierte Erstantwort mit einer 5-Tage-Triage-Garantie.
+- **48h Sicherheits-SLA**: Über GitHub Private Vulnerability Reporting eingereichte Sicherheitsmeldungen erhalten innerhalb von **48 Stunden** eine qualifizierte Erstantwort mit einer 5-Tage-Triage-Zielfrist.
 - **Erhalt der Invarianten**: Garantiert die Einhaltung aller zehn Governance-Invarianten `INV-LOCAL-01` bis `INV-SLA-10`.
 
 ---

@@ -43,7 +43,7 @@ Related LLM files: `SKILL.md` (agent usage & boundaries), `llm.txt` (compatibili
 
 1. Overview & Core Philosophy (#overview / #uebersicht)
 2. Target Personas & High-Intent Use Cases (#personas / #ziel-personas)
-3. Comparative Matrix vs. Alternatives (10 Dimensions) (#comparative-matrix / #vergleichsmatrix)
+3. At a glance (10 Dimensions) (#comparative-matrix / #vergleichsmatrix)
 4. System Architecture Topology (#architecture / #architektur)
 5. Evaluation Lifecycle & Execution Flow (#lifecycle / #lebenszyklus)
 6. B-Tests: Observation Battery (#b-tests / #b-tests-beobachtung)
