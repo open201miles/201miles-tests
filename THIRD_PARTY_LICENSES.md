@@ -60,4 +60,4 @@ The following ten invariants are formally guaranteed and preserved across all re
 - **INV-LOCAL-07 (Standard-Library-First Architecture)**: Zero mandatory external runtime dependencies or heavy machine learning frameworks for core framework operation.
 - **INV-LOCAL-08 (Unprivileged RunAsInvoker Security)**: Strict non-elevated user-mode execution across all supported platforms.
 - **INV-LOCAL-09 (Multi-Device Sync & Lock Resilience)**: Clean separation of generated outputs, persistent state, and test configurations to resist cloud synchronization conflicts and file locks.
-- **INV-SLA-10 (Enterprise Security SLA & Triage)**: Formal 48-hour initial response SLA for privately reported security vulnerabilities with a 5-day triage commitment.
+- **INV-SLA-10 (Enterprise Security SLA & Triage)**: 48-hour initial response SLA for privately reported security vulnerabilities with a 5-day triage goal.
