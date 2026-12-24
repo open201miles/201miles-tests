@@ -25,7 +25,7 @@
 |---|---|---|
 | 01 | [Übersicht & Kernphilosophie](#uebersicht) | Tri-modales B/O/E-Evaluierungsframework |
 | 02 | [Ziel-Personas & Anwendungsfälle](#ziel-personas) | Hohe Relevanz für Architekten und Prüfer |
-| 03 | [Eigenschaften im Überblick](#vergleichsmatrix) | |
+| 03 | [Eigenschaften im Überblick](#vergleichsmatrix) | 10 Dimensionen |
 | 04 | [Systemarchitektur-Topologie](#architektur) | 5-Ebenen-Topologiediagramm (Mermaid) |
 | 05 | [Evaluierungslebenszyklus](#lebenszyklus) | Vollständiger Ausführungsablauf (Mermaid) |
 | 06 | [B-Tests: Beobachtungsbatterie](#b-tests-beobachtung) | 8 automatisierte statische Prüfungen (B001–B008) |

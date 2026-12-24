@@ -49,7 +49,7 @@ Optional packages are used solely for optional browser automation helpers and lo
 
 ## 5. Governance & System Invariants
 
-The following ten invariants are formally guaranteed and preserved across all releases:
+The following ten invariants are preserved across all releases:
 
 - **INV-LOCAL-01 (Tri-Modal Evaluation Methodology)**: System quality is assessed through three complementary perspectives: static Observation (B-Tests), functional Output (O-Tests), and UX Experience (E-Tests).
 - **INV-LOCAL-02 (Native LLM-OS & SKILL Binding)**: Native support for `SKILL.md`, `AGENTS.md`, and `ellmos-module.v2.json` declarations as first-class operating surfaces.

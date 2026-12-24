@@ -25,7 +25,7 @@
 |---|---|---|
 | 01 | [Overview & Core Philosophy](#overview) | Tri-modal B/O/E evaluation framework |
 | 02 | [Target Personas & Use Cases](#personas) | High-intent use cases for architects and evaluators |
-| 03 | [At a glance](#comparative-matrix) | |
+| 03 | [At a glance](#comparative-matrix) | 10 dimensions |
 | 04 | [System Architecture Topology](#architecture) | 5-layer topology diagram (Mermaid) |
 | 05 | [Evaluation Lifecycle](#lifecycle) | Complete execution workflow (Mermaid) |
 | 06 | [B-Tests: Observation Battery](#b-tests) | 8 automated static audits (B001–B008) |
