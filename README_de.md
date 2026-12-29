@@ -10,7 +10,6 @@
 [![Version](https://img.shields.io/badge/Version-0.2.1-blue)](pyproject.toml)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green)](LICENSE)
 [![Test-Definitionen](https://img.shields.io/badge/Test--Definitionen-26_B%2FO%2FE-orange)](system_diff_tests/)
-[![Automatisierte Suite](https://img.shields.io/badge/Automatisierte_Suite-38_Tests-brightgreen)](tests/)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt_%7C_SKILL.md-blueviolet)](llms.txt)
 [![Sicherheit: RunAsInvoker](https://img.shields.io/badge/Sicherheit-RunAsInvoker-blue)](SECURITY.md)
 [![Datenschutz: Zero Egress](https://img.shields.io/badge/Datenschutz-Zero_Egress-blue)](THIRD_PARTY_LICENSES.md)
@@ -24,7 +23,7 @@
 | Index | Abschnitt | Beschreibung |
 |---|---|---|
 | 01 | [Übersicht & Kernphilosophie](#uebersicht) | Tri-modales B/O/E-Evaluierungsframework |
-| 02 | [Ziel-Personas & Anwendungsfälle](#ziel-personas) | Hohe Relevanz für Architekten und Prüfer |
+| 02 | [Ziel-Personas & Anwendungsfälle](#ziel-personas) | Anwendungsfälle für Architekten und Prüfer |
 | 03 | [Eigenschaften im Überblick](#vergleichsmatrix) | 10 Dimensionen |
 | 04 | [Systemarchitektur-Topologie](#architektur) | 5-Ebenen-Topologiediagramm (Mermaid) |
 | 05 | [Evaluierungslebenszyklus](#lebenszyklus) | Vollständiger Ausführungsablauf (Mermaid) |
