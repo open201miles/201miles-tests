@@ -42,8 +42,8 @@ Related LLM files: `SKILL.md` (agent usage & boundaries), `llm.txt` (compatibili
 ## Quick Navigation Parity Index (18-Point Layout)
 
 1. Overview & Core Philosophy (#overview / #uebersicht)
-2. Target Personas & High-Intent Use Cases (#personas / #ziel-personas)
-3. Comparative Matrix vs. Alternatives (10 Dimensions) (#comparative-matrix / #vergleichsmatrix)
+2. Target Personas & Use Cases (#personas / #ziel-personas)
+3. At a glance (10 Dimensions) (#comparative-matrix / #vergleichsmatrix)
 4. System Architecture Topology (#architecture / #architektur)
 5. Evaluation Lifecycle & Execution Flow (#lifecycle / #lebenszyklus)
 6. B-Tests: Observation Battery (#b-tests / #b-tests-beobachtung)
@@ -57,7 +57,7 @@ Related LLM files: `SKILL.md` (agent usage & boundaries), `llm.txt` (compatibili
 14. Quick Start & CLI Command Reference (#quickstart / #schnellstart)
 15. Project Structure & Module Layout (#structure / #projektstruktur)
 16. Ecosystem Integration (BACH, ellmos-ai, open-bricks) (#ecosystem / #oekosystem-integration)
-17. Security, Non-Elevation & 48h Response SLA (#security / #sicherheit-und-sla)
+17. Security, Non-Elevation & 48h Response Target (#security / #sicherheit-und-sla)
 18. German Statutory Notice (§ 521 BGB Gefälligkeitsrecht) & Disclaimer (#liability / #haftungsausschluss)
 
 ## Important Commands
@@ -76,27 +76,12 @@ pytest -ra
 - **[PERSONA-01] LLM-OS Architect & System Engineer**: Building or extending SKILL.md-based systems (BACH, recludOS, custom agent hubs) needing structured B/O/E quality metrics.
 - **[PERSONA-02] AI Agent Framework Evaluator**: Benchmarking agent operating systems across onboarding, memory persistence, tool routing, and cognitive recovery.
 - **[PERSONA-03] Autonomous Agent QA & CI/CD Engineer**: Running automated regression checks and test batteries before deploying agent updates (38 automated contract/unit tests).
-- **[PERSONA-04] Enterprise LLM Integrator & Compliance Auditor**: Requiring zero-egress local isolation, unprivileged RunAsInvoker security, and verifiable SLAs.
-
-## Search Phrases
-
-- `LLM operating system test framework`
-- `SKILL.md evaluation tool`
-- `ellmos-tests agent hub testing`
-- `LLM-OS benchmark Python`
-- `B-test O-test E-test framework`
-- `BACH system test batteries`
-- `ellmos CI smoke tests`
-- `AI agent quality evaluation`
-- `recludOS testing tool`
-- `LLM system comparison framework`
-- `zero-egress agent benchmarking`
-- `tri-modal LLM evaluation`
+- **[PERSONA-04] Enterprise LLM Integrator & Compliance Auditor**: Requiring zero-egress local isolation, unprivileged RunAsInvoker security, and documented security targets.
 
 ## Notes For Agents
 
 - Keep this repository lightweight and standard-library-first.
-- Do not commit generated output, local result JSON, `__pycache__`, `MARKETING-LOG.txt`, or private BACH context.
+- Do not commit generated output, local result JSON, `__pycache__`, or private BACH context.
 - German user-facing documentation should use real umlauts (`ä`, `ö`, `ü`, `Ä`, `Ö`, `Ü`, `ß`), not `ae`, `oe`, or `ue`.
 - All Mermaid diagrams must observe syntax guardrails: quote rectangle node labels and avoid semicolons in sequence diagrams.
 

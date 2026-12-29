@@ -10,11 +10,9 @@
 [![Version](https://img.shields.io/badge/Version-0.2.1-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Test definitions](https://img.shields.io/badge/Test_definitions-26_B%2FO%2FE-orange)](system_diff_tests/)
-[![Automated suite](https://img.shields.io/badge/Automated_suite-38_tests-brightgreen)](tests/)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt_%7C_SKILL.md-blueviolet)](llms.txt)
 [![Security: RunAsInvoker](https://img.shields.io/badge/Security-RunAsInvoker-blue)](SECURITY.md)
 [![Privacy: Zero Egress](https://img.shields.io/badge/Privacy-Zero_Egress-blue)](THIRD_PARTY_LICENSES.md)
-[![SLA: 48h Response](https://img.shields.io/badge/SLA-48h_Response-blue)](SECURITY.md)
 [![Organization: ellmos-ai](https://img.shields.io/badge/Org-ellmos--ai-blue)](https://github.com/ellmos-ai)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-blue)](https://github.com/open-bricks)
 
@@ -25,8 +23,8 @@
 | Index | Section | Description |
 |---|---|---|
 | 01 | [Overview & Core Philosophy](#overview) | Tri-modal B/O/E evaluation framework |
-| 02 | [Target Personas & Use Cases](#personas) | High-intent use cases for architects and evaluators |
-| 03 | [Comparative Matrix](#comparative-matrix) | 10 dimensions vs. 4 industry alternatives |
+| 02 | [Target Personas & Use Cases](#personas) | Use cases for architects and evaluators |
+| 03 | [At a glance](#comparative-matrix) | 10 dimensions |
 | 04 | [System Architecture Topology](#architecture) | 5-layer topology diagram (Mermaid) |
 | 05 | [Evaluation Lifecycle](#lifecycle) | Complete execution workflow (Mermaid) |
 | 06 | [B-Tests: Observation Battery](#b-tests) | 8 automated static audits (B001–B008) |
@@ -40,7 +38,7 @@
 | 14 | [Quick Start & CLI Reference](#quickstart) | Installation and immediate command reference |
 | 15 | [Project Structure](#structure) | Repository layout and canonical paths |
 | 16 | [Ecosystem Integration](#ecosystem) | Integration with BACH, ellmos-ai, and open-bricks |
-| 17 | [Security & 48h Response SLA](#security) | Unprivileged RunAsInvoker and security SLA |
+| 17 | [Security & 48h Response Target](#security) | Unprivileged RunAsInvoker and security targets |
 | 18 | [Statutory Notice & Disclaimer](#liability) | § 521 BGB German statutory notice & MIT license |
 
 ---
@@ -74,7 +72,8 @@ Machine-readable architecture instructions, capabilities, and navigation paths a
 ---
 
 <a id="personas"></a><a id="ziel-personas"></a>
-## 02. Target Personas & High-Intent Use Cases
+<a id="02-target-personas--high-intent-use-cases"></a>
+## 02. Target Personas & Use Cases
 
 `ellmos-tests` is tailored for four key practitioner personas:
 
@@ -97,22 +96,20 @@ Machine-readable architecture instructions, capabilities, and navigation paths a
 ---
 
 <a id="comparative-matrix"></a><a id="vergleichsmatrix"></a>
-## 03. Comparative Matrix vs. Alternatives
+## 03. At a glance
 
-The table below demonstrates how `ellmos-tests` compares against existing evaluation and prompt testing tools, mapped to our core governance invariants (`INV-LOCAL-01` through `INV-SLA-10`):
-
-| Evaluation Dimension | Invariant | ellmos-tests | Promptfoo | DeepEval / Ragas | Inspect AI | Manual / Ad-hoc |
-|---|---|---|---|---|---|---|
-| **Tri-Modal B/O/E Architecture** | `INV-LOCAL-01` | **Full (B + O + E)** | Output only | Metric output only | Task output only | Unstandardized |
-| **Native SKILL.md & LLM-OS Binding** | `INV-LOCAL-02` | **Native First-Class** | None (Prompts) | None (RAG / LLM) | Partial (Agents) | Ad-hoc |
-| **Zero-Egress Local Execution** | `INV-LOCAL-03` | **100% Offline** | Requires LLM API | Requires LLM API | Requires LLM API | Variable |
-| **SQLite Feature DB & Gap Analysis** | `INV-LOCAL-04` | **Built-in (50+ dims)** | None | None | Benchmark suites | None |
-| **Curated Batteries & Profile Engine**| `INV-LOCAL-05` | **Built-in Profiles** | Test matrices | Test cases | Python tasks | Manual text files |
-| **Module Findability & Stack Composing**| `INV-LOCAL-06`| **Built-in (O007/O008)**| None | None | None | None |
-| **Standard Library First (Zero Heavy C-Ext)**| `INV-LOCAL-07` | **100% Stdlib Core** | Node.js ecosystem| PyTorch / Heavy deps | Python ecosystem | Minimal |
-| **Unprivileged RunAsInvoker Mode** | `INV-LOCAL-08` | **Guaranteed** | User space | User space | User space | Unknown |
-| **Multi-Device Sync & Lock Resilience** | `INV-LOCAL-09` | **Fail-Closed & Safe**| N/A | N/A | N/A | Prone to conflict |
-| **Formal Security Response SLA (48h)** | `INV-SLA-10` | **48h / 5d Triage** | Best effort | Best effort | Community | None |
+| Evaluation Dimension | Invariant | ellmos-tests |
+|---|---|---|
+| **Tri-Modal B/O/E Architecture** | `INV-LOCAL-01` | **Full (B + O + E)** |
+| **Native SKILL.md & LLM-OS Binding** | `INV-LOCAL-02` | **Native First-Class** |
+| **Zero-Egress Local Execution** | `INV-LOCAL-03` | **100% Offline** |
+| **SQLite Feature DB & Gap Analysis** | `INV-LOCAL-04` | **Built-in (50+ dims)** |
+| **Curated Batteries & Profile Engine**| `INV-LOCAL-05` | **Built-in Profiles** |
+| **Module Findability & Stack Composing**| `INV-LOCAL-06`| **Built-in (O007/O008)**|
+| **Standard Library First (Zero Heavy C-Ext)**| `INV-LOCAL-07` | **100% Stdlib Core** |
+| **Unprivileged RunAsInvoker Mode** | `INV-LOCAL-08` | **Guaranteed** |
+| **Multi-Device Sync & Lock Resilience** | `INV-LOCAL-09` | **Fail-Closed & Safe**|
+| **Security Response Goal (48h)** | `INV-SLA-10` | **48h / 5d triage goal** |
 
 ---
 
@@ -401,7 +398,7 @@ ellmos-tests/
 ├── THIRD_PARTY_LICENSES.md          # SBOM, RunAsInvoker guarantee & 10 invariants
 ├── CODE_OF_CONDUCT.md               # Bilingual community code of conduct
 ├── CONTRIBUTING.md                  # Bilingual contribution guidelines & DCO
-├── SECURITY.md                      # Security policy & 48h response SLA
+├── SECURITY.md                      # Security policy & 48h response target
 ├── usecases.json                    # 50 machine-readable use cases catalog
 ├── system_diff_tests/
 │   ├── config.py                    # Central configuration and system path resolver
@@ -447,13 +444,14 @@ ellmos-tests/
 ---
 
 <a id="security"></a><a id="sicherheit-und-sla"></a>
-## 17. Security & 48h Response SLA
+<a id="17-security--48h-response-sla"></a>
+## 17. Security & 48h Response Target
 
 `ellmos-tests` is built with defensible, local-first isolation:
 
 - **`RunAsInvoker` Non-Elevation**: Strictly executes in unprivileged user space. No admin/root required.
 - **Zero Network Egress**: The core test harness operates 100% offline without telemetry or analytics.
-- **48h Security SLA**: Inquiries and vulnerability reports submitted via GitHub Private Vulnerability Reporting receive an initial response within **48 hours** with a 5-day triage commitment.
+- **48h response target**: For reports submitted via GitHub Private Vulnerability Reporting we aim for an initial response within **48 hours** and triage within 5 business days. These are targets, not guarantees.
 - **Invariant Preservation**: Guarantees all ten governance invariants `INV-LOCAL-01` through `INV-SLA-10`.
 
 ---
