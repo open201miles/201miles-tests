@@ -39,7 +39,7 @@
 | 14 | [Schnellstart & CLI-Befehlsreferenz](#schnellstart) | Installation und Befehlsreferenz |
 | 15 | [Projektstruktur & Modulaufbau](#projektstruktur) | Repository-Layout und kanonische Pfade |
 | 16 | [Ökosystem-Integration](#oekosystem-integration) | Einbettung in BACH, ellmos-ai und open-bricks |
-| 17 | [Sicherheit & 48h-SLA](#sicherheit-und-sla) | Rechtefreies RunAsInvoker und Sicherheits-SLA |
+| 17 | [Sicherheit & 48h-Reaktionsziel](#sicherheit-und-sla) | Rechtefreies RunAsInvoker und Sicherheitsziele |
 | 18 | [Gesetzlicher Hinweis & Haftung](#haftungsausschluss) | Gesetzlicher Hinweis gem. § 521 BGB & MIT-Lizenz |
 
 ---
@@ -109,7 +109,7 @@ Maschinenlesbare Architekturanweisungen, Fähigkeiten und Navigationspfade sind 
 | **Standard-Library First (0 C-Ext)**| `INV-LOCAL-07` | **100% Stdlib-Kern** |
 | **Rechtefreier RunAsInvoker-Modus** | `INV-LOCAL-08` | **Garantiert** |
 | **Multi-Device Sync & Lock-Schutz** | `INV-LOCAL-09` | **Fail-Closed sicher**|
-| **Angestrebtes Sicherheits-SLA (48h)** | `INV-SLA-10` | **48h / 5 Tage Triage**|
+| **Sicherheits-Reaktionsziel (48h)** | `INV-SLA-10` | **Ziel: 48h / 5 Tage Triage**|
 
 ---
 
@@ -398,7 +398,7 @@ ellmos-tests/
 ├── THIRD_PARTY_LICENSES.md          # SBOM, RunAsInvoker-Garantie & 10 Invarianten
 ├── CODE_OF_CONDUCT.md               # Zweisprachiger Verhaltenskodex
 ├── CONTRIBUTING.md                  # Zweisprachige Beitragsrichtlinie & DCO
-├── SECURITY.md                      # Sicherheitsrichtlinie & 48h-SLA
+├── SECURITY.md                      # Sicherheitsrichtlinie & 48h-Reaktionsziel
 ├── usecases.json                    # 50 maschinenlesbare Anwendungsfälle
 ├── system_diff_tests/
 │   ├── config.py                    # Zentrale Pfadkonfiguration und Systemauflösung
@@ -444,13 +444,14 @@ ellmos-tests/
 ---
 
 <a id="sicherheit-und-sla"></a><a id="security"></a>
-## 17. Sicherheit & 48h-SLA
+<a id="17-sicherheit--48h-sla"></a>
+## 17. Sicherheit & 48h-Reaktionsziel
 
 `ellmos-tests` basiert auf defensiver, lokaler Isolation:
 
 - **Rechtefreier Modus (`RunAsInvoker`)**: Läuft strikt im unprivilegierten Benutzerkontext ohne Administrator- oder Root-Rechte.
 - **Zero-Egress Datenschutz**: Das Test-Harness arbeitet 100% offline ohne Telemetrie, Analyseübertragungen oder Remote-Abfragen.
-- **48h Sicherheits-SLA**: Über GitHub Private Vulnerability Reporting eingereichte Sicherheitsmeldungen erhalten innerhalb von **48 Stunden** eine qualifizierte Erstantwort mit einer 5-Tage-Triage-Zielfrist.
+- **48h-Reaktionsziel**: Bei Meldungen über GitHub Private Vulnerability Reporting streben wir eine Erstantwort innerhalb von **48 Stunden** und eine Triage innerhalb von 5 Werktagen an. Dies sind Ziele, keine Zusagen.
 - **Erhalt der Invarianten**: Garantiert die Einhaltung aller zehn Governance-Invarianten `INV-LOCAL-01` bis `INV-SLA-10`.
 
 ---
